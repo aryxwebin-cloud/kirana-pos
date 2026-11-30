@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>அண்ணா கடை</title>
+<meta name="description" content="Anna Store — offline kirana & pan shop POS, stock and udhaar ledger">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link id="app-icon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230f766e'/%3E%3Ctext x='96' y='120' text-anchor='middle' font-size='96' fill='%23ffffff'%3E%E0%AE%85%3C/text%3E%3C/svg%3E">
+<link id="app-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230f766e'/%3E%3Ctext x='96' y='120' text-anchor='middle' font-size='96' fill='%23ffffff'%3E%E0%AE%85%3C/text%3E%3C/svg%3E">
+<style>
+:root{--pri:#0f766e;--pri-d:#0b5c56;--amb:#f59e0b;--amb-d:#b45309;--bg:#f1f5f9;--card:#fff;--tx:#0f172a;--mut:#64748b;--ok:#16a34a;--warn:#d97706;--err:#dc2626;--line:#e2e8f0;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Noto Sans Tamil','Latha','Nirmala UI','Tamil Sangam MN',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.45;overflow-x:hidden}
+body.noscroll{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:48px;border-radius:12px;padding:0 14px;font-weight:700;transition:transform .08s,opacity .15s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 10px;box-shadow:0 2px 10px rgba(15,118,110,.35)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand h1{margin:0;font-size:20px;line-height:1.2;flex:1;min-width:0}
+.net{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.18);white-space:nowrap}
+.net.off{background:#fde68a;color:#78350f}
+.lang{display:flex;background:rgba(255,255,255,.18);border-radius:99px;padding:2px;gap:2px}
+.lang button{min-height:36px;padding:0 11px;border-radius:99px;background:none;color:#fff;font-size:13px}
+.lang button.on{background:#fff;color:var(--pri)}
+.save-bar{font-size:11px;font-weight:700;color:rgba(255,255,255,.88);margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.tile{background:rgba(255,255,255,.14);border-radius:12px;padding:6px 8px;min-width:0}
+.tile .l{font-size:12px;font-weight:700;line-height:1.2}
+.tile .v{font-size:18px;font-weight:800;margin-top:2px;overflow-wrap:anywhere}
+.tile.pend .v{color:#fde68a}
+.tile.prof .v{color:#bbf7d0}
+main{padding:10px 12px calc(92px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+.tab{display:none}.tab.on{display:block}
+.cat-bar{position:sticky;top:var(--hdr-h,126px);z-index:15;background:var(--bg);padding:6px 0 8px;margin:-4px 0 8px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cat-bar::-webkit-scrollbar{display:none}
+.cat-pill{flex:0 0 auto;min-height:48px;padding:0 14px;border-radius:99px;background:#fff;color:var(--tx);border:1.5px solid var(--line);font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.cat-pill.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.card{background:var(--card);border-radius:var(--r);padding:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.card h2{margin:0 0 8px;font-size:17px}
+.f{display:block;margin-bottom:10px}
+.f>span{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);outline:none}
+input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:var(--pri);flex-shrink:0}
+.chk-row{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px;font-weight:700;cursor:pointer}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f1f5f9;padding:4px;border-radius:12px;margin-bottom:10px}
+.seg button{background:none;color:var(--mut);min-height:44px;border-radius:9px;font-size:13px}
+.seg button.on{background:#fff;color:var(--pri);box-shadow:0 1px 3px rgba(15,23,42,.1)}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f1f5f9;padding:4px;border-radius:12px;margin-bottom:10px}
+.seg3 button{background:none;color:var(--mut);min-height:44px;border-radius:9px;font-size:13px}
+.seg3 button.on{background:#fff;color:var(--pri);box-shadow:0 1px 3px rgba(15,23,42,.1)}
+.sum4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sum4 .stat{padding:10px 12px}
+.sum4 .stat .v{font-size:20px}
+.inv-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.inv-row:last-child{border-bottom:0;padding-bottom:0}
+.inv-row .il{font-size:13px;font-weight:700;color:var(--mut)}
+.inv-row .iv{font-size:18px;font-weight:800;text-align:right}
+.inv-prof{font-size:13px;font-weight:800;color:var(--ok);margin-top:2px;text-align:right}
+.sold-left{font-size:12px;font-weight:700;color:var(--mut);margin-bottom:6px}
+details.acc{padding:0}
+details.acc>summary{list-style:none;cursor:pointer;padding:12px;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:'▾';font-size:16px;color:var(--mut);transition:transform .15s}
+details.acc[open]>summary::after{transform:rotate(180deg)}
+details.acc .acc-b{padding:0 12px 12px}
+.err-t{color:var(--err);font-size:13px;margin:-4px 0 8px;font-weight:600}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.btn-cash{background:var(--pri);color:#fff}
+.btn-cred{background:var(--amb);color:#451a03}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-sec{background:#e2e8f0;color:var(--tx)}
+.btn-dan{background:#fee2e2;color:var(--err)}
+.btn-wa{background:#22c55e;color:#fff}
+.btn-bill{background:#eff6ff;color:#1d4ed8;border:1.5px solid #bfdbfe}
+.btn-cust{background:#f0fdfa;color:var(--pri-d);border:1.5px solid #99f6e4;font-size:13px;min-height:48px}
+.btn-blk{width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{background:var(--card);border-radius:var(--r);padding:10px;box-shadow:0 1px 3px rgba(15,23,42,.08);display:flex;flex-direction:column;gap:4px;border:2px solid transparent;min-width:0}
+.pc.low{background:#fee2e2;border-color:#fecaca}
+.pc.out{background:#e5e7eb;border-color:#cbd5e1}
+.pc .n{font-weight:800;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.pc .pr{font-size:20px;font-weight:800;color:var(--pri)}
+.pc .st{font-size:12px;font-weight:600}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-top:2px;width:fit-content}
+.badge.low{background:var(--err);color:#fff}.badge.out{background:#475669;color:#fff}.badge.ok{background:#dcfce7;color:#166534}.badge.sup{background:#fef3c7;color:#92400e}.badge.cfg{background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+.pc .btns{display:grid;gap:6px;margin-top:auto;padding-top:4px}
+.empty{text-align:center;color:var(--mut);padding:22px 10px}
+.note{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:12px;padding:10px;font-size:13px;margin-bottom:10px}
+.note.red{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}
+.cc{border-left:6px solid var(--amb)}
+.cc .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.cc .nm{font-weight:800;font-size:17px;overflow-wrap:anywhere}
+.cc .ph{font-size:13px;color:var(--mut)}
+.cc .bal{font-weight:800;font-size:20px;text-align:right}
+.cc .bal.due{color:var(--err)}.cc .bal.zero{color:var(--ok)}
+.cc .acts{display:grid;grid-template-columns:1fr 1fr 48px;gap:8px;margin-top:8px}
+.cc .acts2{margin-top:6px}
+.pos{color:var(--ok)}.neg{color:var(--err)}.amb{color:var(--amb-d)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#f8fafc;border-radius:12px;padding:8px 10px}
+.stat .l{font-size:12px;color:var(--mut);font-weight:600}
+.stat .v{font-size:18px;font-weight:800;overflow-wrap:anywhere}
+.galla{border:2px solid var(--pri);background:linear-gradient(#f0fdfa,#fff)}
+.kv{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv b{text-align:right}
+.diff{margin-top:8px;padding:10px;border-radius:12px;font-weight:800;text-align:center}
+.diff.m{background:#dcfce7;color:#166534}.diff.s{background:#fee2e2;color:#991b1b}.diff.x{background:#fef3c7;color:#92400e}
+.tx{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.tx .a{min-width:0}.tx .t1{font-weight:700;overflow-wrap:anywhere}.tx .t2{font-size:12px;color:var(--mut)}
+.tx .b{text-align:right;white-space:nowrap;font-weight:800}
+.tx.rev{opacity:.55}.tx.rev .t1{text-decoration:line-through}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 10px rgba(15,23,42,.08)}
+nav button{background:none;border-radius:0;min-height:60px;color:var(--mut);font-size:13px;line-height:1.15;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button .ic{font-size:20px}
+nav button.on{color:var(--pri);background:#f0fdfa;box-shadow:inset 0 3px 0 var(--pri)}
+nav button.on.ud{color:var(--amb-d);background:#fffbeb;box-shadow:inset 0 3px 0 var(--amb)}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sh-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-size:17px}
+.sh-h .x{background:#f1f5f9;min-height:44px;width:44px;padding:0;border-radius:50%}
+.sh-b{padding:14px;overflow-y:auto;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.dlg{background:#fff;border-radius:18px;margin:auto 18px;padding:18px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.ov.mid{align-items:center}
+.dlg p{margin:0 0 14px;white-space:pre-line}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{min-height:48px;background:#e2e8f0;padding:0 14px;font-size:14px}
+.chips button.on{background:var(--pri);color:#fff}
+.calc{background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:10px;margin-bottom:10px;font-weight:700;white-space:pre-line}
+.calc.err-box{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0 0 12px}
+.dl dt{color:var(--mut)}.dl dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.err{background:var(--err)}#toast.ok{background:var(--ok)}
+#undoBar{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:#0f172a;color:#fff;padding:8px 10px 8px 14px;border-radius:16px;font-weight:700;z-index:85;display:none;align-items:center;justify-content:space-between;gap:10px;width:min(94vw,440px);box-shadow:0 8px 24px rgba(15,23,42,.35);opacity:0;transition:.2s}
+#undoBar.show{display:flex;opacity:1;transform:translate(-50%,0)}
+#undoBar .u-msg{font-size:14px;flex:1;min-width:0}
+#undoBar .u-btn{background:var(--amb);color:#451a03;min-height:48px;padding:0 16px;border-radius:12px;font-weight:800;white-space:nowrap;flex-shrink:0}
+.sub{font-size:12px;color:var(--mut)}
+.sp{height:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="appHeader">
+  <div class="brand">
+    <h1 data-i18n="app.title">அண்ணா கடை</h1>
+    <span class="net" id="net">●</span>
+    <div class="lang" role="group" data-i18n-aria="lang.aria">
+      <button type="button" data-lang="en" lang="en">English</button>
+      <button type="button" data-lang="ta" lang="ta">தமிழ்</button>
+    </div>
+  </div>
+  <div class="save-bar">
+    <span id="saveInd"></span>
+  </div>
+  <div class="sum">
+    <div class="tile"><div class="l" data-i18n="sum.cash"></div><div class="v" id="sCash">₹0</div></div>
+    <div class="tile pend"><div class="l" data-i18n="sum.pend"></div><div class="v" id="sPend">₹0</div></div>
+    <div class="tile prof"><div class="l" data-i18n="sum.prof"></div><div class="v" id="sProf">₹0</div></div>
+  </div>
+</header>
+
+<main>
+  <section class="tab on" id="tab-sell">
+    <div id="demoNote"></div>
+    <div class="cat-bar" id="catBar" role="tablist" data-i18n-aria="cat.aria"></div>
+    <div class="card" style="padding:8px 10px;margin-bottom:8px">
+      <input id="q" type="search" data-i18n-ph="s.search.ph" autocomplete="off" data-i18n-aria="s.search.ph">
+    </div>
+    <details class="card acc" id="instantLooseAcc" style="border:2px solid var(--amb);margin-bottom:10px">
+      <summary><span data-i18n="qs.title"></span></summary>
+      <div class="acc-b">
+        <label class="f"><span data-i18n="qs.amt"></span><input id="qsAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+        <label class="f"><span data-i18n="qs.prod"></span><select id="qsProd"></select></label>
+        <div id="qsCalc" class="sub" style="margin:-4px 0 8px;font-weight:700"></div>
+        <div id="qsErr" class="err-t" role="alert"></div>
+        <div class="row">
+          <button type="button" class="btn-cash" id="qsCash" data-i18n="b.cash"></button>
+          <button type="button" class="btn-cred" id="qsCred" data-i18n="b.credit"></button>
+        </div>
+      </div>
+    </details>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="tab" id="tab-udhaar">
+    <div class="card" style="border-left:6px solid var(--amb)">
+      <div class="row">
+        <input id="cq" type="search" data-i18n-ph="c.search.ph" autocomplete="off" data-i18n-aria="c.search.ph">
+        <button type="button" class="btn-cred" id="addCust" style="flex:0 0 auto" data-i18n="c.new"></button>
+      </div>
+    </div>
+    <div id="custList"></div>
+  </section>
+
+  <section class="tab" id="tab-stock">
+    <div class="row" style="margin-bottom:12px">
+      <button type="button" class="btn-pri" id="stkAdd" data-i18n="st.add"></button>
+      <button type="button" class="btn-sec" id="prodNew" data-i18n="st.new"></button>
+    </div>
+    <div class="card"><input id="sq" type="search" data-i18n-ph="st.search.ph" autocomplete="off" data-i18n-aria="st.search.ph"></div>
+    <div id="stockList"></div>
+    <div class="card"><h2 data-i18n="st.logTitle"></h2><div id="stockLog"></div></div>
+  </section>
+
+  <section class="tab" id="tab-rep">
+    <div id="bkWarn"></div>
+    <div id="repToday4"></div>
+    <div id="repStockInv"></div>
+
+    <div class="card">
+      <div class="seg3" id="repPeriodSeg">
+        <button type="button" data-period="today" class="on" data-i18n="rp.pToday"></button>
+        <button type="button" data-period="month" data-i18n="rp.pMonth"></button>
+        <button type="button" data-period="year" data-i18n="rp.pYear"></button>
+      </div>
+      <label class="f" style="margin:0"><span data-i18n="r.date"></span><input id="rdate" type="date"></label>
+    </div>
+
+    <div id="repStats"></div>
+
+    <details class="card acc" style="border-left:6px solid var(--err)">
+      <summary><span data-i18n="exp.title"></span></summary>
+      <div class="acc-b">
+        <div class="chips" id="expCatChips"></div>
+        <div class="row">
+          <label class="f"><span data-i18n="exp.amt"></span><input id="expAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+          <label class="f"><span data-i18n="exp.date"></span><input id="expDate" type="date"></label>
+        </div>
+        <label class="f"><span data-i18n="exp.note"></span><input id="expNote" type="text" maxlength="100" data-i18n-ph="exp.notePh"></label>
+        <label class="chk-row"><input id="expFromCash" type="checkbox" checked><span data-i18n="exp.fromCash"></span></label>
+        <div id="expErr" class="err-t" role="alert"></div>
+        <button type="button" class="btn-dan btn-blk" id="expSave" data-i18n="exp.save"></button>
+      </div>
+    </details>
+
+    <details class="card acc galla">
+      <summary><span data-i18n="g.title"></span></summary>
+      <div class="acc-b">
+        <div id="gallaExp"></div>
+        <label class="f" style="margin-top:10px"><span data-i18n="g.counted"></span><input id="counted" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+        <div id="gallaDiff"></div>
+        <label class="f" style="margin-top:10px"><span data-i18n="g.note"></span><input id="gNote" type="text" maxlength="120"></label>
+        <button type="button" class="btn-pri btn-blk" id="gSave" data-i18n="g.save"></button>
+        <div id="gSaved" class="sub" style="margin-top:6px"></div>
+      </div>
+    </details>
+
+    <details class="card acc">
+      <summary><span data-i18n="bk.title"></span></summary>
+      <div class="acc-b">
+        <button type="button" class="btn-wa btn-blk" id="bkWa" data-i18n="bk.wa"></button>
+        <div class="sp"></div>
+        <div class="row">
+          <button type="button" class="btn-sec" id="bkDl" data-i18n="bk.dl"></button>
+          <button type="button" class="btn-sec" id="bkShare" data-i18n="bk.share"></button>
+        </div>
+        <div class="sp"></div>
+        <button type="button" class="btn-dan btn-blk" id="bkRestore" data-i18n="bk.restore"></button>
+        <input type="file" id="bkFile" accept="application/json,.json" hidden>
+        <p class="sub" data-i18n="bk.hint"></p>
+      </div>
+    </details>
+
+    <div class="card">
+      <h2 data-i18n="exp.listTitle"></h2>
+      <div id="expList"></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="tx.title"></h2>
+      <div id="txList"></div>
+    </div>
+
+    <div class="note red" data-i18n="bk.storageWarn"></div>
+  </section>
+</main>
+
+<nav aria-label="Main">
+  <button type="button" data-tab="sell" class="on"><span class="ic">🛒</span><span data-i18n="nav.sell"></span></button>
+  <button type="button" data-tab="udhaar" class="ud"><span class="ic">📒</span><span data-i18n="nav.udhaar"></span></button>
+  <button type="button" data-tab="stock"><span class="ic">📦</span><span data-i18n="nav.stock"></span></button>
+  <button type="button" data-tab="rep"><span class="ic">📊</span><span data-i18n="nav.rep"></span></button>
+</nav>
+<div id="undoBar" role="region" aria-live="assertive">
+  <span class="u-msg" id="undoMsg"></span>
+  <button type="button" class="u-btn" id="undoBtn" data-i18n="undo.btn"></button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ================= LANGUAGE (English / தமிழ்) ================= */
+const T = {
+'app.title':['Anna Store','அண்ணா கடை'],
+'lang.aria':['Language','மொழி'],
+'net.on':['● Online','● ஆன்லைன்'],'net.off':['● Offline','● ஆஃப்லைன்'],
+'save.ind':['💾 Saved {t}','💾 சேமிப்பு {t}'],'save.none':['💾 Ready','💾 தயார்'],
+'save.device':['✅ Saved to Device','✅ சாதனத்தில் சேமிக்கப்பட்டது'],
+'sum.cash':["Today's Cash Sales",'இன்று ரொக்கம்'],'sum.pend':['Pending Udhaar','மொத்த கடன்'],'sum.prof':["Today's Profit",'இன்று லாபம்'],
+'nav.sell':['Quick Sell','விற்பனை'],'nav.udhaar':['Udhaar Khata','கடன்'],'nav.stock':['Stock','சரக்கு'],'nav.rep':['Profit & Reports','லாபம்'],
+'cat.aria':['Product categories','பொருள் வகைகள்'],
+'cat.all':['All','அனைத்தும்'],'cat.pan':['🚬 Pan Shop','🚬 பான் கடை'],'cat.drinks':['🥤 Cold Drinks','🥤 குளிர்பானம்'],'cat.general':['🛒 General / Kirana','🛒 மளிகை'],
+'s.search.ph':['🔍 Search products','🔍 பொருள் தேடு'],
+'qs.title':['⚡ Instant Loose Amount','⚡ உடனடி சில்லறை தொகை'],
+'qs.amt':['Amount ₹','தொகை ₹'],
+'qs.prod':['Link to loose product (optional)','எடைப் பொருளை இணைக்க (விருப்பம்)'],
+'qs.none':['— Loose Item / சில்லறை (No stock change) —','— சில்லறை / Loose Item (சரக்கு குறையாது) —'],
+'qs.unlinked':['Unlinked loose sale · Zero cost & profit recorded · No stock deducted','இணைக்கப்படாத சில்லறை விற்பனை · சரக்கு குறையாது · லாபம் ₹0'],
+'qs.calc':['Deducting {q} {u} · Cost {c} · Profit {pf} · Remaining {r} {u}','குறையும் அளவு {q} {u} · செலவு {c} · லாபம் {pf} · மீதி {r} {u}'],
+'qs.e2':['Enter a valid amount greater than 0','0-க்கு மேல் சரியான தொகையை உள்ளிடவும்'],
+'qs.looseTa':['சில்லறை','சில்லறை'],'qs.looseEn':['Loose Item','Loose Item'],
+'b.cash':['💵 Cash','💵 ரொக்கம்'],'b.credit':['📒 Udhaar','📒 கடன்'],
+'cs.btn':['⚖️ By Weight / Amount','⚖️ எடை / தொகை'],
+'cs.title':['⚖️ {name} — Weight / Amount','⚖️ {name} — எடை / தொகை'],
+'cs.info':['Available: {s} {u} · Rate: {p}/{u} · Cost: {c}/{u}','கையிருப்பு: {s} {u} · விலை: {p}/{u} · வாங்கியது: {c}/{u}'],
+'cs.mAmt':['By Amount (₹)','தொகை (₹)'],
+'cs.mQty':['By Weight','எடை மூலம்'],'cs.mVol':['By Volume','அளவு மூலம்'],
+'cs.inAmt':['Selling amount ₹','விற்பனை தொகை ₹'],
+'cs.inG':['Weight (grams)','எடை (கிராம்)'],
+'cs.inMl':['Volume (ml)','அளவு (மிலி)'],
+'cs.hintAmt':['Enter selling amount ₹ to calculate weight and profit','எடை மற்றும் லாபத்தை கணக்கிட விற்பனை தொகையை உள்ளிடவும்'],
+'cs.hintQty':['Tap a preset or enter grams / ml','கீழே உள்ள அளவை தட்டவும் அல்லது கிராம் / மிலி உள்ளிடவும்'],
+'cs.res':['Qty: {sub} ({qty} {u})\nAmount: {amt} · Cost: {cost} · Profit: {prof}\nRemaining stock: {rem} {u}','அளவு: {sub} ({qty} {u})\nதொகை: {amt} · செலவு: {cost} · லாபம்: {prof}\nமீதி சரக்கு: {rem} {u}'],
+'cs.eAmt':['Enter a valid amount greater than 0','0-க்கு மேல் சரியான தொகையை உள்ளிடவும்'],
+'cs.eQty':['Enter a valid quantity greater than 0','0-க்கு மேல் சரியான அளவை உள்ளிடவும்'],
+'cs.eStock':['Not enough stock! Available: {s} {u}','சரக்கு போதாது! கையிருப்பு: {s} {u}'],
+'undo.saved':['✅ Sale Saved','✅ விற்பனை பதிவானது'],
+'undo.btn':['↩️ UNDO','↩️ ரத்து செய்'],
+'undo.done':['↩️ Sale reversed & stock restored','↩️ விற்பனை ரத்து செய்யப்பட்டது, சரக்கு திரும்பியது'],
+'c.search.ph':['🔍 Name / phone','🔍 பெயர் / போன்'],'c.new':['➕ New','➕ புதிய'],
+'st.add':['📦 Add Stock','📦 சரக்கு சேர்'],'st.new':['➕ New Product','➕ புதிய பொருள்'],'st.search.ph':['🔍 Search product','🔍 பொருள் தேடு'],'st.logTitle':['🕘 Recent stock log','🕘 சமீபத்திய சரக்கு பதிவுகள்'],
+'r.date':['📅 Date','📅 தேதி'],
+'exp.title':['💸 Add Shop Expense','💸 கடை செலவு'],
+'exp.amt':['Amount ₹','செலவு தொகை ₹'],'exp.date':['Date','தேதி'],'exp.note':['Note (optional)','குறிப்பு (விருப்பம்)'],
+'exp.notePh':['e.g. Auto fare / Tea / Carry bags','எ.கா. ஆட்டோ / டீ / கவர்'],
+'exp.fromCash':['Paid from Cash Drawer (Galla)','கல்லா ரொக்கத்தில் செலுத்தப்பட்டது'],
+'exp.save':['💾 Save Expense','💾 செலவை சேமி'],
+'exp.eAmt':['Enter an expense amount greater than 0','0-க்கு மேல் செலவு தொகையை உள்ளிடவும்'],
+'exp.eDate':['Select a valid date','சரியான தேதியை தேர்வு செய்யவும்'],
+'exp.done':['✅ Expense saved to Device','✅ செலவு சாதனத்தில் சேமிக்கப்பட்டது'],
+'exp.cat.Transport / Auto':['Transport / Auto','போக்குவரத்து / ஆட்டோ'],
+'exp.cat.Tea / Snacks':['Tea / Snacks','டீ / சிற்றுண்டி'],
+'exp.cat.Carry Bags':['Carry Bags','கேரி பேக் / கவர்'],
+'exp.cat.Electricity':['Electricity','மின்சாரம் / கரண்ட்'],
+'exp.cat.Rent':['Rent','கடை வாடகை'],
+'exp.cat.Loading / Unloading':['Loading / Unloading','சுமை கூலி'],
+'exp.cat.Other':['Other','இதர செலவு'],
+'exp.cat.stock_purchase':['Stock Purchase','சரக்கு கொள்முதல்'],
+'exp.listTitle':['💸 Recent Expenses & Purchases','💸 சமீபத்திய செலவு & கொள்முதல்'],
+'exp.empty':['No expenses recorded yet','இன்னும் செலவு பதிவு இல்லை'],
+'exp.delConfirm':['Delete this expense record?','இந்த செலவு பதிவை நீக்கவா?'],
+'exp.delDone':['Expense deleted','செலவு நீக்கப்பட்டது'],
+'exp.cashTag':['Cash Drawer','கல்லா ரொக்கம்'],
+'exp.nonCashTag':['Non-cash / UPI','ரொக்கமில்லா / UPI'],
+'exp.supTag':['Supplier Credit','சப்ளையர் கடன்'],
+'g.title':['🌙 Night Cash Count','🌙 இரவு கல்லா கணக்கு'],'g.counted':['Physical cash counted ₹','எண்ணிய ரொக்கம் ₹'],'g.note':['Notes (optional)','குறிப்பு (விருப்பம்)'],'g.save':['💾 Save closing','💾 இன்றைய கணக்கை சேமி'],
+'bk.title':['💾 Backup & Restore','💾 காப்புப்பிரதி & மீட்பு'],'bk.wa':['📲 Send Daily Backup on WhatsApp','📲 தினசரி காப்புப்பிரதியை WhatsApp-ல் அனுப்பு'],
+'bk.dl':['⬇️ Download JSON','⬇️ JSON பதிவிறக்கு'],'bk.share':['📤 Share','📤 பகிர்'],'bk.restore':['♻️ Restore Backup','♻️ காப்புப்பிரதியை மீட்டெடு'],
+'bk.hint':['WhatsApp opens with a short summary only. Download the full JSON file and attach it manually.','WhatsApp-ல் சுருக்கம் மட்டுமே திறக்கும். முழு JSON கோப்பை பதிவிறக்கி கையால் இணைக்கவும்.'],
+'bk.storageWarn':['⚠️ Your data is saved only in this phone\'s browser (LocalStorage). Clearing site data, resetting the device, or removing the browser profile can still erase all records even when persistent storage is granted. Download a JSON backup regularly.','⚠️ தகவல் இந்த போனின் உலாவியில் (LocalStorage) மட்டுமே சேமிக்கப்படுகிறது. உலாவி தரவை அழித்தால், போனை ரீசெட் செய்தால் அல்லது உலாவி சுயவிவரத்தை நீக்கினால் பதிவுகள் போய்விடும். தினமும் JSON காப்புப்பிரதி எடுத்து வையுங்கள்.'],
+'bk.warnNever':['⚠️ You have not taken a backup yet. Tap Download JSON below.','⚠️ இன்னும் காப்புப்பிரதி எடுக்கவில்லை. கீழே JSON பதிவிறக்கு என்பதை அழுத்தவும்.'],
+'bk.warnDays':['⚠️ No backup for {n} days. Tap Download JSON below.','⚠️ {n} நாட்களாக காப்புப்பிரதி எடுக்கவில்லை. கீழே JSON பதிவிறக்கு என்பதை அழுத்தவும்.'],
+'bk.done':['✅ Backup downloaded','✅ காப்புப்பிரதி பதிவிறக்கப்பட்டது'],'bk.shareFail':['Share failed — use Download JSON','பகிர முடியவில்லை — JSON பதிவிறக்கு பயன்படுத்தவும்'],'bk.noShare':['Share is not available on this phone — use Download JSON','இந்த போனில் பகிர்வு வசதி இல்லை — JSON பதிவிறக்கு பயன்படுத்தவும்'],
+'tx.title':['🧾 Recent Transactions','🧾 சமீபத்திய பரிவர்த்தனைகள்'],
+'warn.corrupt':['⚠️ Saved data could not be read. A copy was kept safely in the browser. If you have a JSON backup, restore it from the Reports tab.','⚠️ சேமித்த தரவை படிக்க முடியவில்லை. ஒரு நகல் உலாவியில் பாதுகாக்கப்பட்டுள்ளது. உங்களிடம் JSON காப்புப்பிரதி இருந்தால் லாபம் டேபில் மீட்டெடுக்கவும்.'],
+'warn.mig':['⚠️ Database upgrade could not be saved (storage full?). Your original data has been preserved untouched.','⚠️ தரவு மேம்படுத்தலை சேமிக்க முடியவில்லை. உங்கள் பழைய தரவு பாதுகாப்பாக உள்ளது.'],
+'warn.storage':['⚠️ Storage is not working in this browser (private mode?). Records will not be kept.','⚠️ இந்த உலாவியில் சேமிப்பு வேலை செய்யவில்லை (தனிப்பட்ட பயன்முறையா?). பதிவுகள் நிலைக்காது.'],
+'demo.note':['ℹ️ These are demo sample products. Change prices and stock in the Stock tab to match your shop.','ℹ️ இவை மாதிரி பொருட்கள். சரக்கு டேபில் விலை மற்றும் சரக்கை உங்கள் கடைக்கு ஏற்ப மாற்றவும்.'],'demo.hide':['Got it, hide','சரி, மறை'],
+'e.noSearch':['No product found in this category','இந்த வகையில் பொருள் கிடைக்கவில்லை'],'e.noProducts':['No products — add them in the Stock tab','பொருட்கள் இல்லை — சரக்கு டேபில் சேர்க்கவும்'],
+'badge.out':['Out of stock','சரக்கு இல்லை'],'badge.low':['Low stock','குறைவு'],'badge.ok':['OK','சரி'],'badge.cfg':['⚙️ Set Unit','⚙️ அலகு அமை'],
+'stock.out':['Out of stock','சரக்கு இல்லை'],'stock.fmt':['{n} ({b} box + {l} loose)','{n} ({b} பெட்டி + {l})'],
+'stock.wfmt':['{n} {u}','{n} {u}'],
+'u.kg':['kg','கிலோ'],'u.L':['L','லிட்டர்'],'u.pcs':['pcs','பீஸ்'],'u.g':['g','கிராம்'],'u.ml':['ml','மிலி'],
+'sale.cash':['✅ Cash sale saved','✅ ரொக்க விற்பனை பதிவானது'],'sale.credit':['✅ Udhaar sale saved','✅ கடன் விற்பனை பதிவானது'],'sale.done':['✅ Sale saved','✅ விற்பனை பதிவானது'],
+'err.noProduct':['Product not found','பொருள் கிடைக்கவில்லை'],'err.outStock':['Out of stock','சரக்கு இல்லை'],'err.needCust':['Customer is required','வாடிக்கையாளர் தேவை'],'err.custNone':['Customer not found','வாடிக்கையாளர் கிடைக்கவில்லை'],
+'err.needName':['Name is required','பெயர் தேவை'],'err.badPhone':['Enter a valid 10-digit mobile number (starts with 6-9)','சரியான 10 இலக்க மொபைல் எண் தேவை (6-9 இல் தொடங்கும்)'],
+'err.dupPhone':['This number already exists: {name}','இந்த எண் ஏற்கனவே உள்ளது: {name}'],
+'err.storeFull':['⚠️ Could not save — storage is full. Download a backup and free up space.','⚠️ சேமிக்க முடியவில்லை — இடம் இல்லை. காப்புப்பிரதி எடுத்து இடத்தை காலி செய்யவும்.'],
+'c.no':['Cancel','வேண்டாம்'],'c.ok':['OK','சரி'],'close':['Close','மூடு'],
+'pk.title':['📒 Choose customer','📒 வாடிக்கையாளர் தேர்வு'],'pk.empty':['No customers — add a new one below','வாடிக்கையாளர் இல்லை — கீழே புதிதாக சேர்க்கவும்'],'pk.new':['➕ New customer','➕ புதிய வாடிக்கையாளர்'],
+'pk.go':['Save & record Udhaar','சேமித்து கடன் பதிவு செய்'],'pk.dup':['This number already exists: {name} — select from the list above','இந்த எண் ஏற்கனவே உள்ளது: {name} — மேலே உள்ள பட்டியலில் தேர்ந்தெடுக்கவும்'],
+'f.name':['Name','பெயர்'],'f.phone':['Mobile number (10 digits)','மொபைல் எண் (10 இலக்கம்)'],'f.phoneWa':['WhatsApp mobile (10 digits)','WhatsApp மொபைல் (10 இலக்கம்)'],
+'ph.name':['Name','பெயர்'],'ph.phone':['10-digit WhatsApp number','10 இலக்க WhatsApp எண்'],
+'cu.last':['Last: {d}','கடைசி: {d}'],'cu.none':['No transactions','பரிவர்த்தனை இல்லை'],'cu.empty1':['No customers yet. Tap ➕ New.','இன்னும் வாடிக்கையாளர் இல்லை. ➕ புதிய என்பதை தட்டுங்கள்.'],'cu.empty2':['No match found','யாரும் கிடைக்கவில்லை'],
+'cu.jama':['💰 Payment','💰 வரவு'],'cu.wa':['📲 WhatsApp','📲 WhatsApp'],'cu.hist':['History','வரலாறு'],
+'cu.billBtn':['🧾 Send Bill Image (हिंदी)','🧾 Send Bill Image (हिंदी)'],
+'ac.title':['➕ New customer','➕ புதிய வாடிக்கையாளர்'],'ac.save':['💾 Save Changes','💾 மாற்றங்களை சேமி'],'ac.dup':['⚠️ This number already exists: {name}','⚠️ இந்த எண் ஏற்கனவே உள்ளது: {name}'],'ac.done':['✅ Customer saved to Device','✅ வாடிக்கையாளர் சாதனத்தில் சேமிக்கப்பட்டார்'],
+'pay.title':['💰 Payment — {name}','💰 வரவு — {name}'],'pay.due':['Outstanding: {amt}','நிலுவை: {amt}'],'pay.amt':['Amount received ₹','பெற்ற தொகை ₹'],'pay.full':['Full amount {amt}','முழு தொகை {amt}'],
+'pay.date':['Date','தேதி'],'pay.method':['Method','முறை'],'pay.note':['Note (optional)','குறிப்பு (விருப்பம்)'],'pay.cash':['💵 Cash','💵 ரொக்கம்'],'pay.upi':['📱 UPI / Online','📱 UPI / ஆன்லைன்'],
+'pay.go':['✔ Review & save','✔ சரிபார்த்து சேமி'],'pay.eAmt':['Amount must be more than 0','தொகை 0-க்கு மேல் இருக்க வேண்டும்'],'pay.eOver':['Amount is more than the outstanding ({amt})','தொகை நிலுவையை ({amt}) விட அதிகம்'],
+'pay.eDate':['Select a valid date','சரியான தேதியை தேர்வு செய்யவும்'],'pay.confirm':['Record {amt} ({m}) received from {name}?\nRemaining: {rem}','{name} இடமிருந்து {amt} ({m}) பெற்றதாக பதிவு செய்யவா?\nமீதி: {rem}'],
+'pay.yes':['Yes, save','ஆம், சேமி'],'pay.done':['✅ Payment saved to Device — {amt}','✅ வரவு சாதனத்தில் சேமிக்கப்பட்டது — {amt}'],
+'m.cash':['Cash','ரொக்கம்'],'m.upi':['UPI','UPI'],'m.credit':['Udhaar','கடன்'],
+'hist.empty':['No records','பதிவு இல்லை'],'hist.pay':['💰 Payment','💰 வரவு'],'hist.cancelled':['cancelled','ரத்து'],
+'rm.noPhone':['⚠️ No valid mobile number','⚠️ சரியான மொபைல் எண் இல்லை'],'rm.noDue':['No outstanding amount','நிலுவை இல்லை'],
+'bill.shared':['✅ Bill image shared','✅ பில் படம் பகிரப்பட்டது'],
+'bill.fallback':['⬇️ Bill PNG downloaded — attach it in WhatsApp','⬇️ பில் PNG பதிவிறக்கப்பட்டது — WhatsApp-ல் இணைக்கவும்'],
+'st.cost':['Cost {amt}','வாங்கிய விலை {amt}'],'st.sell':['Sell {amt}','விற்பனை {amt}'],'st.perBox':['1 box = {n} {u}','1 பெட்டி = {n} {u}'],'st.btnAdd':['📦 Add','📦 சேர்'],'st.btnEdit':['✏️ Edit','✏️ திருத்து'],
+'e.noStock':['No products','பொருள் இல்லை'],'e.noLog':['No records','பதிவு இல்லை'],'pcs':['pcs','பீஸ்'],
+'lk.add':['Added','சேர்ப்பு'],'lk.initial':['Opening stock','ஆரம்ப சரக்கு'],'lk.adjust':['Adjustment','திருத்தம்'],
+'as.title':['📦 Add Stock','📦 சரக்கு சேர்'],'as.prod':['Product','பொருள்'],'as.boxes':['Boxes / Bags received','பெறப்பட்ட பெட்டிகள் / மூட்டை'],'as.ppb':['Units per box / bag','1 பெட்டியில் அளவு'],
+'as.loose':['Extra loose / fractional qty (optional)','கூடுதல் தனி அளவு (விருப்பம்)'],'as.note':['Note','குறிப்பு'],'as.note.ph':['e.g. Wholesale bill','எ.கா. மொத்த விற்பனை பில்'],
+'as.calc':['Adding: {b} × {pp} + {l} = {add} {u} → new total {tot} {u}','சேரும்: {b} × {pp} + {l} = {add} {u} → புதிய மொத்தம் {tot} {u}'],
+'as.go':['💾 Save Changes','💾 மாற்றங்களை சேமி'],
+'as.payAmt':['Purchase Cost Paid (₹)','செலுத்திய கொள்முதல் தொகை (₹)'],
+'as.payMode':['Payment Mode','செலுத்திய முறை'],
+'as.pmCash':['Cash from Drawer — கல்லா ரொக்கம்','கல்லா ரொக்கம் (Cash from Drawer)'],
+'as.pmSup':['Supplier Credit / Udhaar — சப்ளையர் கடன்','சப்ளையர் கடன் (Supplier Credit)'],
+'as.ePay':['Enter purchase cost (0 or more)','கொள்முதல் தொகையை சரியாக உள்ளிடவும்'],
+'as.eP':['Enter units per box correctly','1 பெட்டியில் அளவை சரியாக உள்ளிடவும்'],'as.eQ':['Enter number of boxes or quantity','பெட்டி அல்லது அளவை உள்ளிடவும்'],'as.noProd':['Add a product first','முதலில் பொருளை சேர்க்கவும்'],'as.done':['✅ Saved to Device','✅ சாதனத்தில் சேமிக்கப்பட்டது'],
+'pf.ta':['Tamil name','தமிழ் பெயர்'],'pf.en':['English name','ஆங்கில பெயர்'],
+'pf.cat':['Category','வகை'],'pf.sellType':['Selling Type','விற்பனை முறை'],
+'pf.stUnit':['Fixed Unit (Packet / Piece / Bottle)','தனிப் பொருள் (பாக்கெட் / பீஸ் / பாட்டில்)'],
+'pf.stWeight':['Weight / Volume (Loose kg / Litre)','எடை / அளவு (கிலோ / லிட்டர்)'],
+'pf.baseUnit':['Base Unit','அடிப்படை அலகு'],
+'pf.buKg':['Kilogram (kg) — stock in kg','கிலோ (kg) — கிலோவில் இருப்பு'],
+'pf.buL':['Litre (L) — stock in litres','லிட்டர் (L) — லிட்டரில் இருப்பு'],
+'pf.cost':['Purchase price ₹ (per unit)','வாங்கும் விலை ₹ (1 அலகுக்கு)'],'pf.price':['Selling price ₹ (per unit)','விற்பனை விலை ₹ (1 அலகுக்கு)'],'pf.ppb':['Units per box / bag','1 பெட்டியில் அளவு'],'pf.min':['Low-stock alert','குறைவு எச்சரிக்கை'],
+'pf.boxes':['Initial boxes / bags','ஆரம்ப பெட்டிகள் / மூட்டை'],'pf.loose':['Extra loose / fractional qty','கூடுதல் தனி அளவு'],
+'pf.eName':['Enter a Tamil or English name','தமிழ் அல்லது ஆங்கில பெயர் தேவை'],'pf.eCost':['Enter purchase price correctly','வாங்கும் விலையை சரியாக உள்ளிடவும்'],'pf.ePrice':['Selling price must be more than 0','விற்பனை விலை 0-க்கு மேல் இருக்க வேண்டும்'],
+'pf.loss':['Selling price is lower than purchase price (a loss). Continue?','விற்பனை விலை வாங்கும் விலையை விட குறைவு (நஷ்டம்). தொடரலாமா?'],'pf.yes':['Yes','ஆம்'],'pf.save':['💾 Save Changes','💾 மாற்றங்களை சேமி'],
+'np.title':['➕ New Product','➕ புதிய பொருள்'],'np.done':['✅ Saved to Device','✅ சாதனத்தில் சேமிக்கப்பட்டது'],
+'ep.save':['💾 Save Changes','💾 மாற்றங்களை சேமி'],'ep.saved':['✅ Saved to Device','✅ சாதனத்தில் சேமிக்கப்பட்டது'],'ep.hist':['Price changes do not change past sales records.','விலை மாற்றம் பழைய விற்பனை பதிவுகளை மாற்றாது.'],
+'ep.cfgWarn':['⚠️ Please verify the selling type and unit for this existing product and tap Save Changes.','⚠️ இந்த பொருளின் விற்பனை முறை மற்றும் அலகை சரிபார்த்து மாற்றங்களை சேமிக்கவும்.'],
+'adj.title':['🔧 Stock adjustment','🔧 சரக்கு திருத்தம்'],'adj.cur':['In the app now: {n} {u}','தற்போது ஆப்பில்: {n} {u}'],'adj.actual':['Actual stock counted','எண்ணிய / எடையிட்ட உண்மையான அளவு'],'adj.reason':['Reason','காரணம்'],
+'adj.reason.ph':['e.g. broken / recount','எ.கா. உடைந்தது / மீண்டும் எண்ணியது'],'adj.go':['🔧 Adjust stock','🔧 சரக்கை திருத்து'],'adj.eNum':['Enter a valid number','சரியான எண்ணிக்கையை உள்ளிடவும்'],'adj.eSame':['No change','மாற்றம் இல்லை'],
+'adj.confirm':['{name}: {a} → {b}. Change stock?','{name}: {a} → {b}. சரக்கை மாற்றவா?'],'adj.yes':['Yes, adjust','ஆம், திருத்து'],'adj.done':['✅ Saved to Device','✅ சாதனத்தில் சேமிக்கப்பட்டது'],
+'del.btn':['🗑 Delete product','🗑 பொருளை நீக்கு'],'del.confirm':['Delete "{name}"? Past sales records stay as they are.','"{name}" பொருளை நீக்கவா? பழைய விற்பனை பதிவுகள் அப்படியே இருக்கும்.'],'del.yes':['Yes, delete','ஆம், நீக்கு'],'del.done':['Product deleted','பொருள் நீக்கப்பட்டது'],
+'rp.sales':['Total sales','மொத்த விற்பனை'],
+'rp.today4':["Today's Summary",'இன்றைய சுருக்கம்'],
+'rp.netProfit':['Net Profit','நிகர லாபம்'],
+'rp.grossProfit':['Gross Item Profit','பொருள் லாபம்'],
+'rp.totalExp':['Total Expenses (Stock + Shop)','மொத்த செலவு (சரக்கு + கடை)'],
+'rp.pToday':['Today','இன்று'],
+'rp.pMonth':['Month','மாதம்'],
+'rp.pYear':['Year','வருடம்'],
+'inv.title':['📦 Stock Investment & Recovery','📦 சரக்கு முதலீடு & விற்பனை'],
+'inv.purchased':['Total Stock Purchased','மொத்த கொள்முதல்'],
+'inv.recovered':['Sold Cost Recovered','விற்பனையில் திரும்பியது'],
+'inv.netProfit':['Net Profit Earned: {amt}','நிகர லாபம்: {amt}'],
+'inv.remaining':['Remaining Unsold Stock Value','கடையில் மீதமுள்ள சரக்கு மதிப்பு'],
+'inv.noPurchNote':['No recorded stock purchases yet','கொள்முதல் பதிவுகள் இன்னும் இல்லை'],
+'st.soldLeft':['Sold: {s} {u} · Left: {l} {u}','விற்றது: {s} {u} · மீதி: {l} {u}'],'rp.profit':['Profit','லாபம்'],'rp.cash':['Cash sales','ரொக்க விற்பனை'],'rp.credit':['Udhaar sales','கடன் விற்பனை'],'rp.rep':['Cash Udhaar Repayments','ரொக்க கடன் வரவு'],'rp.stockPurch':['Stock Purchased','சரக்கு கொள்முதல்'],'rp.shopExp':['Shop Expenses','கடை செலவு'],'rp.drawer':['Net Cash in Drawer','கல்லா நிகர ரொக்கம்'],
+'rp.month':['🗓 Month — {m}','🗓 மாதம் — {m}'],'rp.year':['📆 Year — {y}','📆 வருடம் — {y}'],
+'g.date':['Date','தேதி'],'g.cashSales':['Cash sales','ரொக்க விற்பனை'],'g.cashRep':['Cash Udhaar repayments','ரொக்க கடன் வரவு'],'g.cashStock':['Cash stock purchases','ரொக்க சரக்கு கொள்முதல்'],'g.cashExp':['Cash shop expenses','ரொக்க கடை செலவு'],'g.expected':['Expected cash in drawer','கல்லாவில் இருக்க வேண்டியது'],
+'g.match':['✅ Cash matches','✅ கணக்கு சரி'],'g.short':['⚠️ Shortage {amt}','⚠️ பற்றாக்குறை {amt}'],'g.extra':['➕ Extra cash {amt}','➕ கூடுதல் ரொக்கம் {amt}'],
+'g.saved':['✔ Saved: counted {c}, difference {d}','✔ சேமிக்கப்பட்டது: எண்ணியது {c}, வித்தியாசம் {d}'],'g.exists':['A closing for {d} already exists. Replace it?','{d} தேதிக்கான கணக்கு ஏற்கனவே உள்ளது. மாற்றவா?'],'g.yes':['Yes, replace','ஆம், மாற்று'],'g.err':['Enter the cash you counted','எண்ணிய ரொக்கத்தை உள்ளிடவும்'],'g.done':['✅ Saved to Device','✅ சாதனத்தில் சேமிக்கப்பட்டது'],
+'ty.sale':['Sale','விற்பனை'],'ty.payment':['Payment','வரவு'],'ty.reversal':['Reversal record','ரத்து பதிவு'],
+'tx.empty':['No transactions yet','இன்னும் பரிவர்த்தனை இல்லை'],'tx.payTitle':['💰 Payment — {name}','💰 வரவு — {name}'],'tx.revTitle':['↩️ Reversal record','↩️ ரத்து பதிவு'],'tx.profit':['Profit {amt}','லாபம் {amt}'],'tx.cancelled':['cancelled','ரத்து'],
+'d.title':['🧾 Details','🧾 விவரம்'],'d.type':['Type','வகை'],'d.time':['Time','நேரம்'],'d.status':['Status','நிலை'],'d.active':['Active','செயலில்'],'d.reversed':['Cancelled','ரத்து செய்யப்பட்டது'],
+'d.item':['Item','பொருள்'],'d.qty':['Quantity','எண்ணிக்கை / அளவு'],'d.cost':['Purchase cost','வாங்கிய விலை / செலவு'],'d.price':['Selling price','விற்ற விலை'],'d.total':['Total','மொத்தம்'],'d.profit':['Profit','லாபம்'],'d.method':['Method','முறை'],
+'d.cust':['Customer','வாடிக்கையாளர்'],'d.amount':['Amount','தொகை'],'d.note':['Note','குறிப்பு'],'d.ref':['Reversed record','ரத்து செய்யப்பட்ட பதிவு'],
+'d.undo':['↩️ Undo — cancel this record','↩️ ரத்து செய் — இந்த பதிவை நீக்கு'],'d.undoConfirm':['Cancel this record?\nStock, Udhaar balance, cash and profit will all be corrected.','இந்த பதிவை ரத்து செய்யவா?\nசரக்கு, கடன் இருப்பு, ரொக்கம், லாபம் அனைத்தும் சரிசெய்யப்படும்.'],'d.undoYes':['Yes, cancel','ஆம், ரத்து செய்'],'d.undone':['↩️ Record cancelled','↩️ பதிவு ரத்து செய்யப்பட்டது'],
+'err.noUndo':['This cannot be cancelled','இதை ரத்து முடியாது'],'err.laterPay':['A payment was recorded after this Udhaar. Cancel that payment first.','இந்த கடனுக்குப் பிறகு வரவு பதிவாகியுள்ளது. முதலில் அந்த வரவை ரத்து செய்யவும்.'],
+'wa.title':['*Anna Store — Daily Report*','*அண்ணா கடை — தினசரி அறிக்கை*'],'wa.date':['Date','தேதி'],'wa.total':['Total Sales','மொத்த விற்பனை'],'wa.cash':['Cash Sales','ரொக்க விற்பனை'],'wa.credit':['Udhaar Sales','கடன் விற்பனை'],'wa.profit':['Profit','லாபம்'],
+'wa.rep':['Cash Repayments','ரொக்க கடன் வரவு'],'wa.stockPurch':['Stock Purchased','சரக்கு கொள்முதல்'],'wa.shopExp':['Shop Expenses','கடை செலவு'],'wa.pend':['Pending Udhaar','மொத்த கடன் நிலுவை'],'wa.drawer':['Net Cash in Drawer','கல்லா நிகர ரொக்கம்'],
+'rs.readErr':['⚠️ Could not read the file','⚠️ கோப்பை படிக்க முடியவில்லை'],'rs.badJson':['⚠️ This is not a valid JSON file','⚠️ சரியான JSON கோப்பு அல்ல'],'rs.notBackup':['⚠️ This is not an Anna Store backup','⚠️ இது அண்ணா கடை காப்புப்பிரதி அல்ல'],
+'rs.newer':['⚠️ Backup is from a newer version — this app cannot open it','⚠️ இது புதிய பதிப்பின் காப்புப்பிரதி — இந்த ஆப்பில் திறக்க முடியாது'],'rs.corrupt':['⚠️ The backup file is damaged','⚠️ காப்புப்பிரதி கோப்பு சேதமடைந்துள்ளது'],
+'rs.date':['Backup date','காப்புப்பிரதி தேதி'],'rs.products':['Products','பொருட்கள்'],'rs.custs':['Customers','வாடிக்கையாளர்கள்'],'rs.txns':['Transactions','பரிவர்த்தனைகள்'],'rs.expenses':['Expenses & Purchases','செலவு & கொள்முதல்'],'rs.title':['♻️ Restore preview','♻️ மீட்பு முன்னோட்டம்'],
+'rs.warn':['All current data will be replaced by this backup. A safety copy of your current data is made first.','தற்போதைய எல்லா தரவும் இந்த காப்புப்பிரதியால் மாற்றப்படும். முதலில் தற்போதைய தரவின் பாதுகாப்பு நகல் எடுக்கப்படும்.'],
+'rs.go':['Yes, restore','ஆம், மீட்டெடு'],'rs.confirm':['Restore for sure?','உறுதியாக மீட்டெடுக்கவா?'],'rs.confirmYes':['Yes, replace','ஆம், மாற்று'],'rs.fail':['⚠️ Restore failed — your current data is unchanged','⚠️ மீட்பு தோல்வி — தற்போதைய தரவு மாறவில்லை'],'rs.ok':['✅ Restore successful','✅ மீட்பு வெற்றி']
+};
+const LK = 'annastore_lang';
+let lang = 'ta';
+try { const l = localStorage.getItem(LK); if (l === 'en' || l === 'ta') lang = l; } catch (e) {}
+function t(k, v) {
+  const a = T[k]; let s = a ? a[lang === 'ta' ? 1 : 0] : k;
+  if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]);
+  return s;
+}
+const loc = () => lang === 'ta' ? 'ta-IN' : 'en-IN';
+
+/* ================= CONSTANTS & HELPERS ================= */
+const KEY = 'annastore_db_v1';
+const SCHEMA = 2;
+const CATS = ['all', 'pan', 'drinks', 'general'];
+const VALID_CATS = new Set(['pan', 'drinks', 'general']);
+const $ = (s, r = document) => r.querySelector(s);
+const r2 = n => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+const r3 = n => Math.round((Number(n) + Number.EPSILON) * 1000) / 1000;
+const fmt = n => { n = r2(n); return (n < 0 ? '-₹' : '₹') + Math.abs(n).toLocaleString('en-IN', { maximumFractionDigits: 2 }); };
+const pn = v => { const n = parseFloat(String(v).replace(/,/g, '')); return isFinite(n) ? n : NaN; };
+const pad = n => String(n).padStart(2, '0');
+const ld = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => ld(new Date());
+const fmtDT = iso => new Date(iso).toLocaleString(loc(), { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+const fmtTime = iso => new Date(iso).toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit' });
+const fmtD = s => { const [y, m, d] = s.split('-'); return d + '/' + m + '/' + y; };
+let uidN = 0;
+const uid = () => 'T' + Date.now().toString(36) + (uidN++).toString(36) + Math.random().toString(36).slice(2, 6);
+const pname = p => lang === 'ta' ? (p.ta || p.en) : (p.en || p.ta);
+const tname = x => lang === 'ta' ? (x.name || x.nameEn) : (x.nameEn || x.name);
+const unitLbl = u => t('u.' + (u === 'kg' || u === 'L' ? u : 'pcs'));
+const fmtQty = (p, q) => p && p.sellType === 'weight' ? r3(q) : r2(q);
+
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in (props || {})) {
+    const v = props[k];
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  kids.flat().forEach(c => { if (c == null || c === false) return; e.append(c.nodeType ? c : document.createTextNode(String(c))); });
+  return e;
+}
+const field = (label, input) => h('label', { class: 'f' }, h('span', { text: label }), input);
+const numInput = (val, ph) => h('input', { type: 'number', inputmode: 'decimal', min: '0', step: 'any', placeholder: ph || '0', value: val ?? '' });
+
+function toast(msg, kind) {
+  const el = $('#toast');
+  el.textContent = msg; el.className = 'show ' + (kind || '');
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.className = '', 2600);
+}
+
+/* ================= 5-SECOND UNDO BAR ================= */
+let undoState = null;
+function hideUndoBar() {
+  clearTimeout(undoState && undoState.timer);
+  undoState = null;
+  const bar = $('#undoBar');
+  if (bar) bar.classList.remove('show');
+}
+function showUndoBar(txId) {
+  hideUndoBar();
+  const bar = $('#undoBar');
+  $('#undoMsg').textContent = t('undo.saved');
+  $('#undoBtn').textContent = t('undo.btn');
+  $('#undoBtn').disabled = false;
+  const timer = setTimeout(hideUndoBar, 5000);
+  undoState = { txId, timer, used: false };
+  bar.classList.add('show');
+}
+function triggerUndo() {
+  if (!undoState || undoState.used) return;
+  const txId = undoState.txId;
+  undoState.used = true;
+  $('#undoBtn').disabled = true;
+  if (reverseTx(txId)) {
+    hideUndoBar();
+    toast(t('undo.done'), 'ok');
+  } else {
+    hideUndoBar();
+  }
+}
+
+function sheet(title, content) {
+  const ov = h('div', { class: 'ov', onclick: e => { if (e.target === ov) close(); } });
+  const box = h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true' },
+    h('div', { class: 'sh-h' }, h('b', { text: title }), h('button', { type: 'button', class: 'x', 'aria-label': t('close'), onclick: () => close(), text: '✕' })),
+    h('div', { class: 'sh-b' }, content));
+  ov.append(box); document.body.append(ov); document.body.classList.add('noscroll');
+  function close() { ov.remove(); if (!$('.ov')) document.body.classList.remove('noscroll'); }
+  return { close, box };
+}
+function confirmDlg(msg, ok, danger) {
+  return new Promise(res => {
+    const ov = h('div', { class: 'ov mid' });
+    const done = v => { ov.remove(); if (!$('.ov')) document.body.classList.remove('noscroll'); res(v); };
+    ov.append(h('div', { class: 'dlg', role: 'alertdialog', 'aria-modal': 'true' },
+      h('p', { text: msg }),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'btn-sec', onclick: () => done(false), text: t('c.no') }),
+        h('button', { type: 'button', class: danger ? 'btn-dan' : 'btn-pri', onclick: () => done(true), text: ok || t('c.ok') }))));
+    document.body.append(ov); document.body.classList.add('noscroll');
+  });
+}
+
+/* ================= CATEGORY & UNIT INFERENCE FOR SAFE MIGRATION ================= */
+function suggestCategory(p) {
+  const txt = ((p.en || '') + ' ' + (p.ta || '')).toLowerCase();
+  if (/(vimal|pan\s?masala|paan|cigarette|cig\b|beedi|bidi|tobacco|gutka|khaini|zarda|hans|gold\s?flake|விமல்|பான்|சிகரெட்|பீடி|புகையிலை)/i.test(txt)) return 'pan';
+  if (/(frooti|maaza|slice|coke|pepsi|sprite|thums|fanta|limca|mirinda|cold\s?drink|soda|water\s?bottle|bovonto|torino|lassi|juice|குளிர்பானம்|சோடா|தண்ணீர்|ஜூஸ்)/i.test(txt)) return 'drinks';
+  return 'general';
+}
+function inferSellUnit(p) {
+  const txt = ((p.en || '') + ' ' + (p.ta || '')).toLowerCase();
+  if (/(\b1\s?kg\b|கிலோ|\bkg\b|loose\s?rice|loose\s?dal|loose\s?sugar)/i.test(txt)) {
+    return { sellType: 'weight', baseUnit: 'kg', stockUnit: 'kg', unitConfigRequired: false };
+  }
+  if (/(\b1\s?l\b|\b1\s?litre\b|\b1\s?liter\b|லிட்டர்|loose\s?oil)/i.test(txt)) {
+    return { sellType: 'weight', baseUnit: 'L', stockUnit: 'L', unitConfigRequired: false };
+  }
+  if (/(vimal|pan|cigarette|milk|egg|cold\s?drink|frooti|water|tea\s?powder|soap|biscuit|bread|wafer|chips|packet|bottle|ml\b|pc\b|பீஸ்|பாக்கெட்|பாட்டில்|மிலி|சோப்பு|பிரட்|முட்டை|பால்|சிகரெட்|விமல்|பிஸ்கட்|தேயிலை)/i.test(txt)) {
+    return { sellType: 'unit', baseUnit: 'pcs', stockUnit: 'pcs', unitConfigRequired: false };
+  }
+  return { sellType: 'unit', baseUnit: 'pcs', stockUnit: 'pcs', unitConfigRequired: true };
+}
+
+/* ================= PERSISTENCE & SAFE MIGRATION ================= */
+function seedProducts() {
+  const P = [
+    ['விமல் பான் மசாலா', 'Vimal Pan Masala', 8, 10, 24, 2, 'pan', 'unit', 'pcs'],
+    ['சிகரெட்', 'Cigarette', 16, 18, 20, 2, 'pan', 'unit', 'pcs'],
+    ['பால் 500மிலி', 'Milk 500ml', 26, 28, 12, 2, 'general', 'unit', 'pcs'],
+    ['முட்டை 1 பீஸ்', 'Egg 1 Pc', 5.5, 7, 30, 2, 'general', 'unit', 'pcs'],
+    ['குளிர்பானம் 250மிலி', 'Cold Drink 250ml', 14, 20, 24, 2, 'drinks', 'unit', 'pcs'],
+    ['அரிசி 1கிலோ', 'Rice 1kg', 48, 55, 10, 2, 'general', 'weight', 'kg'],
+    ['துவரம் பருப்பு 1கிலோ', 'Toor Dal 1kg', 130, 150, 10, 1, 'general', 'weight', 'kg'],
+    ['சமையல் எண்ணெய் 1L', 'Cooking Oil 1L', 125, 140, 12, 1, 'general', 'weight', 'L'],
+    ['சர்க்கரை 1கிலோ', 'Sugar 1kg', 40, 46, 10, 2, 'general', 'weight', 'kg'],
+    ['தக்காளி 1கிலோ', 'Tomato 1kg', 20, 30, 10, 1, 'general', 'weight', 'kg'],
+    ['தேயிலை தூள்', 'Tea Powder', 8, 10, 24, 2, 'general', 'unit', 'pcs'],
+    ['குளியல் சோப்பு', 'Bath Soap', 28, 35, 12, 2, 'general', 'unit', 'pcs'],
+    ['பிஸ்கட் பாக்கெட்', 'Biscuit Packet', 8, 10, 24, 2, 'general', 'unit', 'pcs'],
+    ['பிரட்', 'Bread', 32, 40, 12, 1, 'general', 'unit', 'pcs'],
+    ['வேஃபர் / சிப்ஸ்', 'Wafer / Chips', 8, 10, 30, 2, 'general', 'unit', 'pcs']
+  ];
+  return P.map((p, i) => ({
+    id: 'P' + pad(i + 1), ta: p[0], en: p[1], cost: p[2], price: p[3], ppb: p[4],
+    stock: p[4] * p[5], min: 5, category: p[6], sellType: p[7], baseUnit: p[8], stockUnit: p[8], unitConfigRequired: false
+  }));
+}
+function freshDb() {
+  return { schema: SCHEMA, created: new Date().toISOString(), products: seedProducts(), customers: [], txns: [], stockLog: [], expenses: [], closings: [], settings: { demoNoticeHidden: false, lastBackup: null, lastSavedAt: null } };
+}
+function validDb(d) {
+  return d && typeof d === 'object' && ['products', 'customers', 'txns', 'stockLog', 'closings'].every(k => Array.isArray(d[k])) && (d.expenses === undefined || Array.isArray(d.expenses));
+}
+function dbOk(d) {
+  if (!validDb(d)) return false;
+  for (const k of ['products', 'customers', 'txns', 'expenses']) {
+    const arr = d[k] || [];
+    const ids = new Set();
+    for (const x of arr) { if (!x || typeof x.id !== 'string' || ids.has(x.id)) return false; ids.add(x.id); }
+  }
+  if (!d.products.every(p => isFinite(p.stock) && p.stock >= 0 && isFinite(p.price) && isFinite(p.cost) && p.ppb >= 1)) return false;
+  if (!d.txns.every(x => typeof x.d === 'string' && typeof x.ts === 'string' && typeof x.status === 'string')) return false;
+  if (d.expenses && !d.expenses.every(e => typeof e.d === 'string' && isFinite(e.amount) && e.amount >= 0)) return false;
+  return true;
+}
+function needsMigration(d) {
+  if (!d.schema || d.schema < SCHEMA) return true;
+  return d.products.some(p => !VALID_CATS.has(p.category) || (p.sellType !== 'unit' && p.sellType !== 'weight') || !p.baseUnit || !p.stockUnit);
+}
+function migrate(d) {
+  d.settings = d.settings || {};
+  d.expenses = Array.isArray(d.expenses) ? d.expenses : [];
+  d.expenses.forEach(e => {
+    if (!e.month && e.d) e.month = e.d.slice(0, 7);
+    if (!e.year && e.d) e.year = e.d.slice(0, 4);
+    if (!e.expenseType) e.expenseType = e.source === 'stockLog' ? 'stock_purchase' : 'shop_expense';
+    if (typeof e.cashDeducted !== 'boolean') e.cashDeducted = e.paymentMode === 'cash';
+  });
+  d.products.forEach(p => {
+    if (!VALID_CATS.has(p.category)) p.category = suggestCategory(p);
+    if (p.sellType !== 'unit' && p.sellType !== 'weight') {
+      const inf = inferSellUnit(p);
+      p.sellType = inf.sellType;
+      p.baseUnit = inf.baseUnit;
+      p.stockUnit = inf.stockUnit;
+      if (inf.unitConfigRequired) p.unitConfigRequired = true;
+    } else {
+      if (!p.baseUnit) p.baseUnit = p.sellType === 'weight' ? 'kg' : 'pcs';
+      if (!p.stockUnit) p.stockUnit = p.baseUnit;
+    }
+  });
+  d.schema = SCHEMA;
+  return d;
+}
+function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; } }
+let notice = '';
+function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) { notice = 'storage'; }
+  if (raw) {
+    let parsed = null;
+    try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+    if (parsed && validDb(parsed) && dbOk(parsed)) {
+      if (!needsMigration(parsed)) return parsed;
+      try { localStorage.setItem(KEY + '_premig_' + Date.now(), raw); } catch (_) {}
+      const next = migrate(clone(parsed));
+      if (!dbOk(next) || !save(next)) {
+        notice = 'mig';
+        return parsed;
+      }
+      return next;
+    } else {
+      try { localStorage.setItem(KEY + '_corrupt_' + Date.now(), raw); } catch (_) {}
+      notice = 'corrupt';
+    }
+  }
+  const d = freshDb(); if (!save(d) && !notice) notice = 'storage'; return d;
+}
+let db = load();
+function clone(o) { return (typeof structuredClone === 'function' ? structuredClone(o) : JSON.parse(JSON.stringify(o))); }
+function commit(fn) {
+  const next = clone(db);
+  try { fn(next); } catch (e) { toast('⚠️ ' + e.message, 'err'); return false; }
+  next.settings = next.settings || {};
+  next.settings.lastSavedAt = new Date().toISOString();
+  if (!save(next)) { toast(t('err.storeFull'), 'err'); return false; }
+  db = next; renderAll(); return true;
+}
+let lock = false;
+function guard(fn) { if (lock) return; lock = true; try { fn(); } finally { setTimeout(() => lock = false, 300); } }
+
+/* ================= DERIVED DATA & FINANCIAL ENGINE ================= */
+function balanceOf(d, cid) {
+  let b = 0;
+  for (const x of d.txns) {
+    if (x.status !== 'active' || x.customerId !== cid) continue;
+    if (x.type === 'sale' && x.method === 'credit') b += x.total;
+    else if (x.type === 'payment') b -= x.total;
+  }
+  return r2(b);
+}
+const totalPending = () => r2(db.customers.reduce((s, c) => s + Math.max(0, balanceOf(db, c.id)), 0));
+function stats(prefix) {
+  const s = { total: 0, cash: 0, credit: 0, profit: 0, repCash: 0, repOther: 0, stockPurchased: 0, cashStockPurchased: 0, shopExpenses: 0, cashShopExpenses: 0 };
+  for (const x of db.txns) {
+    if (x.status !== 'active' || !x.d.startsWith(prefix)) continue;
+    if (x.type === 'sale') { s.total += x.total; s.profit += x.profit; if (x.method === 'cash') s.cash += x.total; else s.credit += x.total; }
+    else if (x.type === 'payment') { if (x.method === 'cash') s.repCash += x.total; else s.repOther += x.total; }
+  }
+  for (const e of (db.expenses || [])) {
+    if (!e || e.status === 'deleted' || !e.d || !e.d.startsWith(prefix)) continue;
+    const amt = Number(e.amount) || 0;
+    const isCash = e.cashDeducted === true || e.paymentMode === 'cash';
+    if (e.expenseType === 'stock_purchase') {
+      s.stockPurchased += amt;
+      if (isCash) s.cashStockPurchased += amt;
+    } else {
+      s.shopExpenses += amt;
+      if (isCash) s.cashShopExpenses += amt;
+    }
+  }
+  for (const k in s) s[k] = r2(s[k]);
+  s.grossProfit = s.profit;
+  s.netProfit = r2(s.grossProfit - s.shopExpenses);
+  s.totalExpenses = r2(s.stockPurchased + s.shopExpenses);
+  s.drawer = r2(s.cash + s.repCash - s.cashStockPurchased - s.cashShopExpenses);
+  return s;
+}
+const boxesOf = p => Math.floor(r2(p.stock) / p.ppb);
+const looseOf = p => r2(r2(p.stock) % p.ppb);
+const stockTxt = p => {
+  const st = p.sellType === 'weight' ? r3(p.stock) : r2(p.stock);
+  if (st <= 0) return t('stock.out');
+  if (p.sellType === 'weight') return t('stock.wfmt', { n: st, u: unitLbl(p.baseUnit) });
+  return t('stock.fmt', { n: st, b: boxesOf(p), l: looseOf(p) });
+};
+const isOut = p => (p.sellType === 'weight' ? r3(p.stock) : r2(p.stock)) <= 0;
+const isLow = p => { const st = p.sellType === 'weight' ? r3(p.stock) : r2(p.stock); return st > 0 && st <= (p.min ?? 5); };
+const cleanPhone = s => { let d = String(s).replace(/\D/g, ''); if (d.length === 12 && d.startsWith('91')) d = d.slice(2); if (d.length === 11 && d.startsWith('0')) d = d.slice(1); return d; };
+const validPhone = p => /^[6-9]\d{9}$/.test(p);
+const matchP = (p, q) => !q || (p.ta || '').toLowerCase().includes(q) || (p.en || '').toLowerCase().includes(q);
+
+/* ================= RENDER: HEADER, CATEGORIES, QUICK SELL ================= */
+let activeCat = 'all';
+
+function renderSaveInd() {
+  const ts = db.settings && db.settings.lastSavedAt;
+  $('#saveInd').textContent = ts ? t('save.ind', { t: fmtTime(ts) }) : t('save.none');
+}
+function syncStickyOffset() {
+  const hdr = $('#appHeader');
+  if (hdr) document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight + 'px');
+}
+function renderSummary() {
+  const s = stats(today());
+  $('#sCash').textContent = fmt(s.cash);
+  $('#sPend').textContent = fmt(totalPending());
+  $('#sProf').textContent = fmt(s.netProfit);
+  renderSaveInd();
+  syncStickyOffset();
+}
+function renderCatBar() {
+  const bar = $('#catBar'); bar.replaceChildren();
+  CATS.forEach(c => {
+    bar.append(h('button', {
+      type: 'button',
+      role: 'tab',
+      'aria-selected': String(activeCat === c),
+      class: 'cat-pill' + (activeCat === c ? ' on' : ''),
+      'data-cat': c,
+      text: t('cat.' + c),
+      onclick: () => { activeCat = c; renderCatBar(); renderGrid(); }
+    }));
+  });
+}
+function renderQsSelect() {
+  const sel = $('#qsProd'), keep = sel.value;
+  const looseProds = db.products.filter(p => p.sellType === 'weight');
+  sel.replaceChildren(
+    h('option', { value: '', text: t('qs.none') }),
+    ...looseProds.map(p => h('option', { value: p.id, text: pname(p) + ' (' + fmt(p.price) + '/' + unitLbl(p.baseUnit) + ')' }))
+  );
+  sel.value = looseProds.some(p => p.id === keep) ? keep : '';
+  updQsCalc();
+}
+function updQsCalc() {
+  const box = $('#qsCalc');
+  const pid = $('#qsProd').value;
+  const amt = pn($('#qsAmt').value);
+  if (!pid) {
+    box.textContent = t('qs.unlinked');
+    box.style.color = '';
+    return;
+  }
+  const p = db.products.find(x => x.id === pid);
+  if (!p || !(p.price > 0) || !(amt > 0)) { box.textContent = ''; box.style.color = ''; return; }
+  const exactQty = amt / p.price;
+  const qty = r3(exactQty);
+  const cost = r2(exactQty * p.cost);
+  const prof = r2(amt - cost);
+  const rem = r3(p.stock - qty);
+  box.style.color = rem < 0 ? 'var(--err)' : 'var(--pri-d)';
+  box.textContent = t('qs.calc', { q: qty, u: unitLbl(p.baseUnit), c: fmt(cost), pf: fmt(prof), r: rem });
+}
+function renderDemoNote() {
+  const box = $('#demoNote'); box.replaceChildren();
+  if (notice === 'corrupt') box.append(h('div', { class: 'note red', text: t('warn.corrupt') }));
+  if (notice === 'mig') box.append(h('div', { class: 'note red', text: t('warn.mig') }));
+  if (notice === 'storage') box.append(h('div', { class: 'note red', text: t('warn.storage') }));
+  if (!db.settings.demoNoticeHidden) {
+    box.append(h('div', { class: 'note' }, t('demo.note') + ' ',
+      h('button', { type: 'button', class: 'btn-sec', style: 'min-height:36px;margin-top:6px', text: t('demo.hide'), onclick: () => commit(n => { n.settings.demoNoticeHidden = true; }) })));
+  }
+}
+function renderGrid() {
+  const q = $('#q').value.trim().toLowerCase();
+  const list = db.products.filter(p => (activeCat === 'all' || p.category === activeCat) && matchP(p, q));
+  const g = $('#grid'); g.replaceChildren();
+  if (!list.length) { g.append(h('div', { class: 'empty card', style: 'grid-column:1/-1', text: db.products.length ? t('e.noSearch') : t('e.noProducts') })); return; }
+  list.forEach(p => {
+    const out = isOut(p), low = isLow(p), isW = p.sellType === 'weight';
+    const priceTxt = isW ? fmt(p.price) + '/' + unitLbl(p.baseUnit) : fmt(p.price);
+    const btns = [
+      h('button', { type: 'button', class: 'btn-cash', disabled: out, text: t('b.cash'), onclick: () => guard(() => sellProduct(p.id, 'cash')) }),
+      h('button', { type: 'button', class: 'btn-cred', disabled: out, text: t('b.credit'), onclick: () => pickCustomer(sel => sellProduct(p.id, 'credit', sel)) })
+    ];
+    if (isW) {
+      btns.push(h('button', { type: 'button', class: 'btn-cust', disabled: out, text: t('cs.btn'), onclick: () => customSaleSheet(p.id) }));
+    }
+    g.append(h('div', { class: 'pc' + (out ? ' out' : low ? ' low' : ''), 'data-pid': p.id },
+      h('div', { class: 'n', text: pname(p) }),
+      h('div', { class: 'pr', text: priceTxt }),
+      h('div', { class: 'st', text: stockTxt(p) }),
+      out ? h('span', { class: 'badge out', text: t('badge.out') }) : low ? h('span', { class: 'badge low', text: t('badge.low') }) : null,
+      p.unitConfigRequired ? h('button', { type: 'button', class: 'badge cfg', style: 'min-height:28px;padding:2px 8px', text: t('badge.cfg'), onclick: () => editProdSheet(p.id) }) : null,
+      h('div', { class: 'btns' }, btns)));
+  });
+}
+
+/* ================= SALES (UNIT, WEIGHT/VOLUME, INSTANT LOOSE) ================= */
+function mkSale(o) {
+  return Object.assign({ id: uid(), type: 'sale', ts: new Date().toISOString(), d: today(), status: 'active', qty: 1 }, o);
+}
+function resolveCustomer(n, sel) {
+  if (!sel) throw new Error(t('err.needCust'));
+  if (sel.id) { const c = n.customers.find(x => x.id === sel.id); if (!c) throw new Error(t('err.custNone')); return c; }
+  const nc = sel.newCustomer;
+  const name = (nc.name || '').trim(), phone = cleanPhone(nc.phone);
+  if (!name) throw new Error(t('err.needName'));
+  if (!validPhone(phone)) throw new Error(t('err.badPhone'));
+  const dup = n.customers.find(x => x.phone === phone);
+  if (dup) throw new Error(t('err.dupPhone', { name: dup.name }));
+  const c = { id: uid(), name, phone, created: new Date().toISOString() };
+  n.customers.push(c); return c;
+}
+function sellProduct(pid, method, sel, opts) {
+  let createdTxId = null;
+  const ok = commit(n => {
+    const p = n.products.find(x => x.id === pid);
+    if (!p) throw new Error(t('err.noProduct'));
+    const isW = p.sellType === 'weight';
+    const rawQty = opts && opts.qty != null ? Number(opts.qty) : 1;
+    if (!isW && Math.abs(rawQty - Math.round(rawQty)) > 0.0001) throw new Error(t('cs.eQty'));
+    const qty = isW ? r3(rawQty) : Math.round(rawQty);
+    if (!(qty > 0)) throw new Error(t('cs.eQty'));
+    const curStock = isW ? r3(p.stock) : r2(p.stock);
+    if (curStock + 0.0001 < qty) throw new Error(t('cs.eStock', { s: curStock, u: unitLbl(p.baseUnit) }));
+    const total = opts && opts.total != null ? r2(opts.total) : r2(p.price * qty);
+    if (!(total > 0)) throw new Error(t('cs.eAmt'));
+    const cost = opts && opts.cost != null ? r2(opts.cost) : r2(qty * p.cost);
+    const profit = opts && opts.profit != null ? r2(opts.profit) : r2(total - cost);
+    const c = method === 'credit' ? resolveCustomer(n, sel) : null;
+    p.stock = Math.max(0, isW ? r3(p.stock - qty) : r2(p.stock - qty));
+    const tx = mkSale({
+      method,
+      productId: p.id,
+      name: p.ta,
+      nameEn: p.en,
+      qty,
+      unit: p.baseUnit || 'pcs',
+      cost,
+      price: r2(p.price),
+      total,
+      profit,
+      customerId: c ? c.id : null,
+      customerName: c ? c.name : null,
+      stockDeducted: true
+    });
+    createdTxId = tx.id;
+    n.txns.push(tx);
+  });
+  if (ok && createdTxId) showUndoBar(createdTxId);
+  return ok;
+}
+
+function customSaleSheet(pid) {
+  const p = db.products.find(x => x.id === pid);
+  if (!p || p.sellType !== 'weight') return;
+  const bu = p.baseUnit === 'L' ? 'L' : 'kg';
+  const subUnit = bu === 'L' ? 'ml' : 'g';
+  const uLabel = unitLbl(bu);
+  const subLabel = t('u.' + subUnit);
+  let mode = 'amt';
+  const btnAmt = h('button', { type: 'button', text: t('cs.mAmt') });
+  const btnQty = h('button', { type: 'button', text: t(bu === 'L' ? 'cs.mVol' : 'cs.mQty') });
+  const seg = h('div', { class: 'seg' }, btnAmt, btnQty);
+  const inAmt = numInput('', '0');
+  const inSub = numInput('', '0');
+  const amtWrap = field(t('cs.inAmt'), inAmt);
+  const subWrap = field(t(bu === 'L' ? 'cs.inMl' : 'cs.inG'), inSub);
+  const presets = [
+    { label: '100' + subUnit, val: 100 },
+    { label: '250' + subUnit, val: 250 },
+    { label: '500' + subUnit, val: 500 },
+    { label: '750' + subUnit, val: 750 },
+    { label: '1' + bu, val: 1000 }
+  ];
+  const presetBox = h('div', { class: 'chips' }, presets.map(pr =>
+    h('button', { type: 'button', 'data-sub': pr.val, text: pr.label, onclick: () => { inSub.value = pr.val; calc(); } })
+  ));
+  const qtySection = h('div', {}, presetBox, subWrap);
+  const resBox = h('div', { class: 'calc' });
+  const bCash = h('button', { type: 'button', class: 'btn-cash', text: t('b.cash') });
+  const bCred = h('button', { type: 'button', class: 'btn-cred', text: t('b.credit') });
+  let snap = null;
+
+  const syncMode = () => {
+    btnAmt.classList.toggle('on', mode === 'amt');
+    btnQty.classList.toggle('on', mode === 'qty');
+    amtWrap.style.display = mode === 'amt' ? 'block' : 'none';
+    qtySection.style.display = mode === 'qty' ? 'block' : 'none';
+    calc();
+  };
+  const calc = () => {
+    resBox.classList.remove('err-box');
+    const curStock = r3(p.stock);
+    if (!(p.price > 0)) { snap = null; resBox.classList.add('err-box'); resBox.textContent = t('pf.ePrice'); bCash.disabled = bCred.disabled = true; return; }
+
+    let exactQty = 0, qty = 0, subQty = 0, total = 0, cost = 0, profit = 0;
+    if (mode === 'amt') {
+      const raw = inAmt.value.trim();
+      if (!raw) { snap = null; resBox.textContent = t('cs.hintAmt'); bCash.disabled = bCred.disabled = true; return; }
+      const a = pn(raw);
+      if (!(a > 0)) { snap = null; resBox.classList.add('err-box'); resBox.textContent = t('cs.eAmt'); bCash.disabled = bCred.disabled = true; return; }
+      exactQty = a / p.price;
+      qty = r3(exactQty);
+      subQty = Math.round(exactQty * 1000);
+      total = r2(a);
+      cost = r2(exactQty * p.cost);
+      profit = r2(total - cost);
+    } else {
+      const raw = inSub.value.trim();
+      [...presetBox.children].forEach(c => c.classList.toggle('on', Number(c.dataset.sub) === Number(raw)));
+      if (!raw) { snap = null; resBox.textContent = t('cs.hintQty'); bCash.disabled = bCred.disabled = true; return; }
+      const sv = pn(raw);
+      if (!(sv > 0)) { snap = null; resBox.classList.add('err-box'); resBox.textContent = t('cs.eQty'); bCash.disabled = bCred.disabled = true; return; }
+      subQty = Math.round(sv);
+      exactQty = sv / 1000;
+      qty = r3(exactQty);
+      total = r2(exactQty * p.price);
+      cost = r2(exactQty * p.cost);
+      profit = r2(total - cost);
+    }
+
+    if (!(qty > 0) || !(total > 0)) {
+      snap = null; resBox.classList.add('err-box'); resBox.textContent = t('cs.eQty'); bCash.disabled = bCred.disabled = true; return;
+    }
+    if (qty > curStock + 0.0005) {
+      snap = null; resBox.classList.add('err-box'); resBox.textContent = t('cs.eStock', { s: curStock, u: uLabel }); bCash.disabled = bCred.disabled = true; return;
+    }
+    snap = { qty, total, cost, profit };
+    const rem = Math.max(0, r3(curStock - qty));
+    resBox.textContent = t('cs.res', {
+      sub: subQty + ' ' + subLabel,
+      qty: r2(qty),
+      u: uLabel,
+      amt: fmt(total),
+      cost: fmt(cost),
+      prof: fmt(profit),
+      rem
+    });
+    bCash.disabled = bCred.disabled = false;
+  };
+  btnAmt.addEventListener('click', () => { mode = 'amt'; syncMode(); });
+  btnQty.addEventListener('click', () => { mode = 'qty'; syncMode(); });
+  inAmt.addEventListener('input', calc);
+  inSub.addEventListener('input', calc);
+  bCash.addEventListener('click', () => { if (!snap) return; guard(() => { if (sellProduct(pid, 'cash', null, snap)) sh.close(); }); });
+  bCred.addEventListener('click', () => { if (!snap) return; const s0 = snap; sh.close(); pickCustomer(sel => sellProduct(pid, 'credit', sel, s0)); });
+
+  const sh = sheet(t('cs.title', { name: pname(p) }), h('div', {},
+    h('div', { class: 'sub', style: 'margin-bottom:8px', text: t('cs.info', { s: r3(p.stock), u: uLabel, p: fmt(p.price), c: fmt(p.cost) }) }),
+    seg, amtWrap, qtySection, resBox,
+    h('div', { class: 'row' }, bCash, bCred)));
+  syncMode();
+}
+
+function readQuick() {
+  const amt = pn($('#qsAmt').value);
+  const pid = $('#qsProd').value;
+  let err = '';
+  if (!(amt > 0)) err = t('qs.e2');
+  $('#qsErr').textContent = err;
+  return err ? null : { amt: r2(amt), pid };
+}
+function quickSale(method, sel) {
+  const q = readQuick(); if (!q) return false;
+  let createdTxId = null;
+  const ok = commit(n => {
+    let name = T['qs.looseTa'][1], nameEn = T['qs.looseEn'][0], deducted = false, pid = null, qty = 1, cost = 0, profit = 0, price = q.amt, unlinked = true, unit = 'pcs';
+    if (q.pid) {
+      const p = n.products.find(x => x.id === q.pid);
+      if (!p) throw new Error(t('err.noProduct'));
+      if (!(p.price > 0)) throw new Error(t('pf.ePrice'));
+      const exactQty = q.amt / p.price;
+      qty = r3(exactQty);
+      if (!(qty > 0)) throw new Error(t('cs.eQty'));
+      if (r3(p.stock) + 0.0005 < qty) throw new Error(t('cs.eStock', { s: r3(p.stock), u: unitLbl(p.baseUnit) }));
+      p.stock = Math.max(0, r3(p.stock - qty));
+      deducted = true; pid = p.id; unlinked = false;
+      name = p.ta; nameEn = p.en;
+      unit = p.baseUnit || 'kg';
+      price = r2(p.price);
+      cost = r2(exactQty * p.cost);
+      profit = r2(q.amt - cost);
+    }
+    const c = method === 'credit' ? resolveCustomer(n, sel) : null;
+    const tx = mkSale({
+      method,
+      productId: pid,
+      name,
+      nameEn,
+      custom: true,
+      unlinkedLoose: unlinked,
+      qty,
+      unit,
+      cost,
+      price,
+      total: q.amt,
+      profit,
+      customerId: c ? c.id : null,
+      customerName: c ? c.name : null,
+      stockDeducted: deducted
+    });
+    createdTxId = tx.id;
+    n.txns.push(tx);
+  });
+  if (ok) {
+    $('#qsAmt').value = '';
+    $('#qsProd').value = '';
+    $('#qsErr').textContent = '';
+    updQsCalc();
+    if (createdTxId) showUndoBar(createdTxId);
+  }
+  return ok;
+}
+
+function pickCustomer(onPick) {
+  const wrap = h('div'), listBox = h('div'), search = h('input', { type: 'search', placeholder: t('c.search.ph'), autocomplete: 'off' });
+  const sh = sheet(t('pk.title'), wrap);
+  const draw = () => {
+    const q = search.value.trim().toLowerCase();
+    const list = db.customers.filter(c => !q || c.name.toLowerCase().includes(q) || c.phone.includes(q));
+    listBox.replaceChildren();
+    if (!list.length) listBox.append(h('div', { class: 'empty', text: t('pk.empty') }));
+    list.forEach(c => listBox.append(h('button', { type: 'button', class: 'btn-sec btn-blk', style: 'text-align:left;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px', onclick: () => { if (lock) return; lock = true; setTimeout(() => lock = false, 300); sh.close(); onPick({ id: c.id }); } },
+      h('span', { text: c.name + ' · ' + c.phone }), h('span', { class: 'neg', text: fmt(balanceOf(db, c.id)) }))));
+  };
+  search.addEventListener('input', draw);
+  const nm = h('input', { type: 'text', maxlength: '50', placeholder: t('ph.name') });
+  const ph = h('input', { type: 'tel', inputmode: 'numeric', maxlength: '14', placeholder: t('ph.phone') });
+  const er = h('div', { class: 'err-t', role: 'alert' });
+  wrap.append(search, h('div', { class: 'sp' }), listBox, h('hr'), h('b', { text: t('pk.new') }), h('div', { class: 'sp' }),
+    field(t('f.name'), nm), field(t('f.phone'), ph), er,
+    h('button', { type: 'button', class: 'btn-cred btn-blk', text: t('pk.go'), onclick: () => {
+      const name = nm.value.trim(), phone = cleanPhone(ph.value);
+      if (!name) { er.textContent = t('err.needName'); return; }
+      if (!validPhone(phone)) { er.textContent = t('err.badPhone'); return; }
+      const dup = db.customers.find(c => c.phone === phone);
+      if (dup) { er.textContent = t('pk.dup', { name: dup.name }); return; }
+      if (lock) return; lock = true; setTimeout(() => lock = false, 300);
+      sh.close(); onPick({ newCustomer: { name, phone } });
+    } }));
+  draw();
+}
+
+/* ================= UDHAAR TAB & HINDI-ONLY REMINDERS / BILL PNG ================= */
+function lastTxDate(cid) {
+  let m = ''; for (const x of db.txns) if (x.status === 'active' && x.customerId === cid && x.ts > m) m = x.ts; return m;
+}
+function renderCust() {
+  const q = $('#cq').value.trim().toLowerCase(), box = $('#custList'); box.replaceChildren();
+  const list = db.customers.filter(c => !q || c.name.toLowerCase().includes(q) || c.phone.includes(q))
+    .map(c => ({ c, b: balanceOf(db, c.id) })).sort((a, b) => b.b - a.b || a.c.name.localeCompare(b.c.name));
+  if (!list.length) { box.append(h('div', { class: 'card empty', text: db.customers.length ? t('cu.empty2') : t('cu.empty1') })); return; }
+  list.forEach(({ c, b }) => {
+    const last = lastTxDate(c.id);
+    box.append(h('div', { class: 'card cc' },
+      h('div', { class: 'top' },
+        h('div', {}, h('div', { class: 'nm', text: c.name }), h('div', { class: 'ph', text: '📞 ' + c.phone }), h('div', { class: 'sub', text: last ? t('cu.last', { d: fmtDT(last) }) : t('cu.none') })),
+        h('div', { class: 'bal ' + (b > 0 ? 'due' : 'zero'), text: fmt(b) })),
+      h('div', { class: 'acts' },
+        h('button', { type: 'button', class: 'btn-cred', disabled: b <= 0, text: t('cu.jama'), onclick: () => paySheet(c.id) }),
+        h('button', { type: 'button', class: 'btn-wa', text: t('cu.wa'), onclick: () => sendHindiWhatsApp(c.id) }),
+        h('button', { type: 'button', class: 'btn-sec', 'aria-label': t('cu.hist'), style: 'padding:0', text: '📜', onclick: () => histSheet(c.id) })),
+      h('div', { class: 'acts2' },
+        h('button', { type: 'button', class: 'btn-bill btn-blk', text: t('cu.billBtn'), onclick: () => shareHindiBillPng(c.id) }))));
+  });
+}
+function addCustSheet() {
+  const nm = h('input', { type: 'text', maxlength: '50' }), ph = h('input', { type: 'tel', inputmode: 'numeric', maxlength: '14' }), er = h('div', { class: 'err-t', role: 'alert' });
+  const sh = sheet(t('ac.title'), h('div', {}, field(t('f.name'), nm), field(t('f.phoneWa'), ph), er,
+    h('button', { type: 'button', class: 'btn-cred btn-blk', text: t('ac.save'), onclick: () => {
+      const name = nm.value.trim(), phone = cleanPhone(ph.value);
+      if (!name) { er.textContent = t('err.needName'); return; }
+      if (!validPhone(phone)) { er.textContent = t('err.badPhone'); return; }
+      const dup = db.customers.find(c => c.phone === phone);
+      if (dup) { er.textContent = t('ac.dup', { name: dup.name }); return; }
+      guard(() => { if (commit(n => { n.customers.push({ id: uid(), name, phone, created: new Date().toISOString() }); })) { sh.close(); toast(t('ac.done'), 'ok'); } });
+    } })));
+}
+function paySheet(cid) {
+  const c = db.customers.find(x => x.id === cid); if (!c) return;
+  const bal = balanceOf(db, cid);
+  const amt = numInput('', '0'), dt = h('input', { type: 'date', value: today(), max: today() });
+  const mth = h('select', {}, h('option', { value: 'cash', text: t('pay.cash') }), h('option', { value: 'upi', text: t('pay.upi') }));
+  const note = h('input', { type: 'text', maxlength: '100' }), er = h('div', { class: 'err-t', role: 'alert' });
+  const sh = sheet(t('pay.title', { name: c.name }), h('div', {},
+    h('div', { class: 'calc', text: t('pay.due', { amt: fmt(bal) }) }),
+    field(t('pay.amt'), amt),
+    h('button', { type: 'button', class: 'btn-sec', style: 'min-height:44px;margin:-4px 0 10px', text: t('pay.full', { amt: fmt(bal) }), onclick: () => { amt.value = bal; } }),
+    field(t('pay.date'), dt), field(t('pay.method'), mth), field(t('pay.note'), note), er,
+    h('button', { type: 'button', class: 'btn-cred btn-blk', text: t('pay.go'), onclick: async () => {
+      const a = r2(pn(amt.value)), d = dt.value;
+      if (!(a > 0)) { er.textContent = t('pay.eAmt'); return; }
+      if (a > bal) { er.textContent = t('pay.eOver', { amt: fmt(bal) }); return; }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d > today()) { er.textContent = t('pay.eDate'); return; }
+      if (!(await confirmDlg(t('pay.confirm', { name: c.name, amt: fmt(a), m: t('m.' + mth.value), rem: fmt(r2(bal - a)) }), t('pay.yes')))) return;
+      guard(() => {
+        const ts = d === today() ? new Date().toISOString() : new Date(d + 'T12:00:00').toISOString();
+        const ok = commit(n => {
+          if (a > balanceOf(n, cid) + 0.0001) throw new Error(t('pay.eOver', { amt: fmt(balanceOf(n, cid)) }));
+          n.txns.push({ id: uid(), type: 'payment', ts, d, status: 'active', method: mth.value, customerId: cid, customerName: c.name, qty: 0, total: a, profit: 0, note: note.value.trim() });
+        });
+        if (ok) { sh.close(); toast(t('pay.done', { amt: fmt(a) }), 'ok'); }
+      });
+    } })));
+}
+function histSheet(cid) {
+  const c = db.customers.find(x => x.id === cid); if (!c) return;
+  const list = db.txns.filter(x => x.customerId === cid && (x.type === 'payment' || (x.type === 'sale' && x.method === 'credit'))).sort((a, b) => b.ts.localeCompare(a.ts));
+  const body = h('div', {}, h('div', { class: 'calc', text: t('pay.due', { amt: fmt(balanceOf(db, cid)) }) }));
+  if (!list.length) body.append(h('div', { class: 'empty', text: t('hist.empty') }));
+  list.forEach(x => body.append(h('div', { class: 'tx' + (x.status === 'reversed' ? ' rev' : ''), style: 'cursor:default' },
+    h('div', { class: 'a' }, h('div', { class: 't1', text: x.type === 'payment' ? t('hist.pay') : '📒 ' + tname(x) }), h('div', { class: 't2', text: fmtDT(x.ts) + (x.status === 'reversed' ? ' · ' + t('hist.cancelled') : '') })),
+    h('div', { class: 'b ' + (x.type === 'payment' ? 'pos' : 'neg'), text: (x.type === 'payment' ? '-' : '+') + fmt(x.total) }))));
+  sheet('📜 ' + c.name, body);
+}
+
+/* Hindi-only WhatsApp Udhaar reminder */
+function reminderTextHindi(name, bal) {
+  const b = r2(bal).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  return 'नमस्ते ' + name + ' जी, अन्ना किराना स्टोर पर आपका ₹' + b + ' उधार बाकी है। कृपया अपनी सुविधा अनुसार भुगतान करें। धन्यवाद! 🙏';
+}
+function sendHindiWhatsApp(cid) {
+  const c = db.customers.find(x => x.id === cid); if (!c) return;
+  const phone = cleanPhone(c.phone), bal = balanceOf(db, cid);
+  if (!validPhone(phone)) { toast(t('rm.noPhone'), 'err'); return; }
+  if (bal <= 0) { toast(t('rm.noDue'), 'ok'); return; }
+  window.open('https://wa.me/91' + phone + '?text=' + encodeURIComponent(reminderTextHindi(c.name, bal)), '_blank', 'noopener');
+}
+
+/* Hindi-only Bill / Udhaar Statement PNG Generator */
+function buildHindiBillCanvas(cid, focusTxId) {
+  const c = db.customers.find(x => x.id === cid);
+  if (!c) return null;
+  const allCustTx = db.txns.filter(x => x.status === 'active' && x.customerId === cid && (x.type === 'payment' || (x.type === 'sale' && x.method === 'credit'))).sort((a, b) => b.ts.localeCompare(a.ts));
+  let totalUdhaar = 0, totalPaid = 0;
+  allCustTx.forEach(x => { if (x.type === 'sale') totalUdhaar += x.total; else if (x.type === 'payment') totalPaid += x.total; });
+  totalUdhaar = r2(totalUdhaar); totalPaid = r2(totalPaid);
+  const balance = balanceOf(db, cid);
+  const rows = focusTxId ? allCustTx.filter(x => x.id === focusTxId) : allCustTx.slice(0, 8);
+
+  const W = 720;
+  const lineH = 38;
+  const H = 430 + Math.max(1, rows.length) * lineH + 170;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const fontFam = '"Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", "Nirmala UI", system-ui, sans-serif';
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = '#0f766e';
+  ctx.fillRect(0, 0, W, 110);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 34px ' + fontFam;
+  ctx.textAlign = 'center';
+  ctx.fillText('अन्ना किराना स्टोर', W / 2, 52);
+  ctx.font = '20px ' + fontFam;
+  ctx.fillText('बिल / उधार विवरण', W / 2, 88);
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 24px ' + fontFam;
+  ctx.fillText('ग्राहक का नाम: ' + c.name, 36, 158);
+  ctx.font = '20px ' + fontFam;
+  ctx.fillStyle = '#334155';
+  if (c.phone) ctx.fillText('मोबाइल नंबर: ' + c.phone, 36, 192);
+  ctx.fillText('तारीख: ' + fmtD(today()), 36, 224);
+
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(36, 246); ctx.lineTo(W - 36, 246); ctx.stroke();
+
+  ctx.fillStyle = '#0f766e';
+  ctx.font = 'bold 20px ' + fontFam;
+  ctx.fillText('खरीदारी / लेन-देन का विवरण', 36, 280);
+  ctx.textAlign = 'right';
+  ctx.fillText('राशि', W - 36, 280);
+
+  let y = 320;
+  ctx.font = '19px ' + fontFam;
+  if (!rows.length) {
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#64748b';
+    ctx.fillText('कोई लेन-देन दर्ज नहीं है', 36, y);
+    y += lineH;
+  } else {
+    rows.forEach(x => {
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0f172a';
+      const desc = x.type === 'payment' ? 'भुगतान प्राप्त' : (x.nameEn || x.name || 'सामान') + (x.qty && x.qty !== 1 ? ' (' + x.qty + ')' : '');
+      const label = fmtD(x.d) + ' • ' + desc;
+      ctx.fillText(label.length > 36 ? label.slice(0, 35) + '…' : label, 36, y);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = x.type === 'payment' ? '#16a34a' : '#0f172a';
+      ctx.fillText((x.type === 'payment' ? '-₹' : '₹') + r2(x.total).toLocaleString('en-IN', { maximumFractionDigits: 2 }), W - 36, y);
+      y += lineH;
+    });
+  }
+
+  y += 14;
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(32, y, W - 64, 136);
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.strokeRect(32, y, W - 64, 136);
+
+  ctx.font = '20px ' + fontFam;
+  ctx.fillStyle = '#334155';
+  ctx.textAlign = 'left';
+  ctx.fillText('कुल उधार:', 52, y + 36);
+  ctx.fillText('प्राप्त भुगतान:', 52, y + 72);
+  ctx.textAlign = 'right';
+  ctx.fillText('₹' + totalUdhaar.toLocaleString('en-IN', { maximumFractionDigits: 2 }), W - 52, y + 36);
+  ctx.fillStyle = '#16a34a';
+  ctx.fillText('₹' + totalPaid.toLocaleString('en-IN', { maximumFractionDigits: 2 }), W - 52, y + 72);
+
+  ctx.font = 'bold 26px ' + fontFam;
+  ctx.fillStyle = balance > 0 ? '#dc2626' : '#16a34a';
+  ctx.textAlign = 'left';
+  ctx.fillText('वर्तमान बाकी राशि:', 52, y + 114);
+  ctx.textAlign = 'right';
+  ctx.fillText('₹' + balance.toLocaleString('en-IN', { maximumFractionDigits: 2 }), W - 52, y + 114);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#0f766e';
+  ctx.font = 'bold 20px ' + fontFam;
+  ctx.fillText('कृपया अपनी सुविधा अनुसार भुगतान करें। धन्यवाद! 🙏', W / 2, H - 36);
+
+  return { canvas: cv, customer: c, balance };
+}
+
+async function shareHindiBillPng(cid, focusTxId) {
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  const built = buildHindiBillCanvas(cid, focusTxId);
+  if (!built) return;
+  const { canvas, customer, balance } = built;
+  const phone = cleanPhone(customer.phone);
+  const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+  if (!blob) return;
+  const fname = 'anna-store-bill-' + customer.name.replace(/[^a-zA-Z0-9\u0900-\u097F]+/g, '_') + '-' + today() + '.png';
+  const file = new File([blob], fname, { type: 'image/png' });
+
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: 'अन्ना किराना स्टोर — बिल', text: reminderTextHindi(customer.name, balance) });
+      toast(t('bill.shared'), 'ok');
+      return;
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+    }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = h('a', { href: url, download: fname });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast(t('bill.fallback'), 'ok');
+  if (validPhone(phone)) {
+    window.open('https://wa.me/91' + phone + '?text=' + encodeURIComponent(reminderTextHindi(customer.name, balance)), '_blank', 'noopener');
+  }
+}
+
+/* ================= STOCK TAB ================= */
+const KIND = { 'சேர்ப்பு': 'add', 'ஆரம்ப சரக்கு': 'initial', 'திருத்தம்': 'adjust' };
+function logName(l) { const p = db.products.find(x => x.id === l.productId); return p ? pname(p) : l.name; }
+function soldQtyMap() {
+  const m = Object.create(null);
+  for (const x of db.txns) {
+    if (x.status === 'active' && x.type === 'sale' && x.productId) {
+      m[x.productId] = r3((m[x.productId] || 0) + (Number(x.qty) || 0));
+    }
+  }
+  return m;
+}
+function renderStockList() {
+  const q = $('#sq').value.trim().toLowerCase(), box = $('#stockList'); box.replaceChildren();
+  const list = db.products.filter(p => matchP(p, q));
+  const soldMap = soldQtyMap();
+  if (!list.length) box.append(h('div', { class: 'card empty', text: t('e.noStock') }));
+  list.forEach(p => {
+    const u = unitLbl(p.baseUnit);
+    const sold = fmtQty(p, soldMap[p.id] || 0), left = Math.max(0, fmtQty(p, p.stock));
+    box.append(h('div', { class: 'card', style: isOut(p) ? 'background:#e5e7eb' : isLow(p) ? 'background:#fee2e2' : '' },
+      h('div', { class: 'row', style: 'justify-content:space-between;align-items:flex-start' },
+        h('div', {}, h('b', { text: pname(p) }), h('div', { class: 'sub', text: t('cat.' + (p.category || 'general')) + ' · ' + t('st.perBox', { n: p.ppb, u }) })),
+        h('div', { style: 'flex:0 0 auto;text-align:right' }, h('div', { class: 'sub', text: t('st.cost', { amt: fmt(p.cost) }) }), h('b', { text: t('st.sell', { amt: fmt(p.price) }) }))),
+      h('div', { style: 'margin:6px 0 2px;font-weight:700' }, stockTxt(p), ' ', isOut(p) ? h('span', { class: 'badge out', text: t('badge.out') }) : isLow(p) ? h('span', { class: 'badge low', text: t('badge.low') }) : h('span', { class: 'badge ok', text: t('badge.ok') }), p.unitConfigRequired ? ' ' : '', p.unitConfigRequired ? h('span', { class: 'badge cfg', text: t('badge.cfg') }) : null),
+      h('div', { class: 'sold-left', text: t('st.soldLeft', { s: sold, l: left, u }) }),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'btn-pri', text: t('st.btnAdd'), onclick: () => addStockSheet(p.id) }),
+        h('button', { type: 'button', class: 'btn-sec', text: t('st.btnEdit'), onclick: () => editProdSheet(p.id) }))));
+  });
+  const lg = $('#stockLog'); lg.replaceChildren();
+  const rec = db.stockLog.slice(-8).reverse();
+  if (!rec.length) lg.append(h('div', { class: 'empty', text: t('e.noLog') }));
+  rec.forEach(l => {
+    const k = KIND[l.kind] || l.kind, kl = T['lk.' + k] ? t('lk.' + k) : l.kind;
+    const prod = db.products.find(x => x.id === l.productId);
+    const u = unitLbl(l.unit || (prod && prod.baseUnit) || 'pcs');
+    lg.append(h('div', { class: 'tx', style: 'cursor:default' },
+      h('div', { class: 'a' },
+        h('div', { class: 't1', text: logName(l) }),
+        h('div', { class: 't2', text: fmtDT(l.ts) + ' · ' + kl + (l.purchaseAmount != null ? ' · ' + fmt(l.purchaseAmount) : '') + (l.note ? ' · ' + l.note : '') })),
+      h('div', { class: 'b ' + (l.delta >= 0 ? 'pos' : 'neg'), text: (l.delta >= 0 ? '+' : '') + r3(l.delta) + ' ' + u })));
+  });
+}
+
+function recordStockPurchaseExpense(n, { productId, productName, addedQty, unitCost, amount, paymentMode, d, stockLogId, note }) {
+  if (!(amount > 0)) return;
+  n.expenses = n.expenses || [];
+  const exists = n.expenses.some(e => e.stockLogId && e.stockLogId === stockLogId);
+  if (exists) return;
+  const dateStr = d || today();
+  n.expenses.push({
+    id: uid(),
+    expenseType: 'stock_purchase',
+    source: 'stockLog',
+    stockLogId,
+    productId,
+    productName,
+    addedQty: r3(addedQty),
+    unitCost: r2(unitCost),
+    amount: r2(amount),
+    category: 'stock_purchase',
+    note: note || '',
+    d: dateStr,
+    month: dateStr.slice(0, 7),
+    year: dateStr.slice(0, 4),
+    paymentMode: paymentMode === 'supplier_credit' ? 'supplier_credit' : 'cash',
+    cashDeducted: paymentMode !== 'supplier_credit',
+    ts: new Date().toISOString()
+  });
+}
+
+function addStockSheet(pid) {
+  if (!db.products.length) { toast(t('as.noProd'), 'err'); return; }
+  const sel = h('select', {}, db.products.map(p => h('option', { value: p.id, text: pname(p) }))); sel.value = pid || db.products[0].id;
+  const bx = numInput('', '0'), lo = numInput('', '0'), ppb = numInput('', '12'), note = h('input', { type: 'text', maxlength: '100', placeholder: t('as.note.ph') });
+  const payAmt = numInput('', '0');
+  let payMode = 'cash';
+  const btnCash = h('button', { type: 'button', text: t('as.pmCash') });
+  const btnSup = h('button', { type: 'button', text: t('as.pmSup') });
+  const pmSeg = h('div', { class: 'seg' }, btnCash, btnSup);
+  const syncPm = () => { btnCash.classList.toggle('on', payMode === 'cash'); btnSup.classList.toggle('on', payMode === 'supplier_credit'); };
+  btnCash.addEventListener('click', () => { payMode = 'cash'; syncPm(); });
+  btnSup.addEventListener('click', () => { payMode = 'supplier_credit'; syncPm(); });
+  syncPm();
+
+  const calc = h('div', { class: 'calc' }), er = h('div', { class: 'err-t', role: 'alert' });
+  const chips = h('div', { class: 'chips' });
+  const cur = () => db.products.find(p => p.id === sel.value);
+  const upd = () => {
+    const p = cur(), b = pn(bx.value) || 0, l = pn(lo.value) || 0, pp = Math.max(1, Math.floor(pn(ppb.value) || 0));
+    const add = p.sellType === 'weight' ? r3(Math.max(0, b) * pp + Math.max(0, l)) : r2(Math.max(0, b) * pp + Math.max(0, l));
+    const tot = p.sellType === 'weight' ? r3(p.stock + add) : r2(p.stock + add);
+    calc.textContent = t('as.calc', { b: r2(Math.max(0, b)), pp, l: r3(Math.max(0, l)), add, tot, u: unitLbl(p.baseUnit) });
+    if (payAmt.dataset.manual !== '1') payAmt.value = r2(add * p.cost);
+    [...chips.children].forEach(c => c.classList.toggle('on', Number(c.dataset.v) === pp));
+  };
+  payAmt.addEventListener('input', () => { payAmt.dataset.manual = '1'; });
+  [12, 20, 24, 30].forEach(v => chips.append(h('button', { type: 'button', 'data-v': v, text: v, onclick: () => { ppb.value = v; upd(); } })));
+  sel.addEventListener('change', () => { ppb.value = cur().ppb; payAmt.dataset.manual = ''; upd(); });
+  [bx, lo, ppb].forEach(i => i.addEventListener('input', upd));
+  ppb.value = cur().ppb; upd();
+
+  const sh = sheet(t('as.title'), h('div', {}, field(t('as.prod'), sel), field(t('as.boxes'), bx), field(t('as.ppb'), ppb), chips, field(t('as.loose'), lo),
+    field(t('as.payAmt'), payAmt),
+    h('div', { class: 'f' }, h('span', { text: t('as.payMode') }), pmSeg),
+    field(t('as.note'), note), calc, er,
+    h('button', { type: 'button', class: 'btn-pri btn-blk', text: t('as.go'), onclick: () => {
+      const pCur = cur();
+      const b = pn(bx.value) || 0, l = pn(lo.value) || 0, pp = Math.floor(pn(ppb.value));
+      const add = pCur.sellType === 'weight' ? r3(b * pp + l) : r2(b * pp + l);
+      const pCost = r2(pn(payAmt.value));
+      if (!(pp >= 1)) { er.textContent = t('as.eP'); return; }
+      if (b < 0 || l < 0 || !(add > 0)) { er.textContent = t('as.eQ'); return; }
+      if (isNaN(pCost) || pCost < 0) { er.textContent = t('as.ePay'); return; }
+      guard(() => {
+        const ok = commit(n => {
+          const p = n.products.find(x => x.id === sel.value); if (!p) throw new Error(t('err.noProduct'));
+          const before = p.stock; p.ppb = pp;
+          p.stock = p.sellType === 'weight' ? r3(p.stock + add) : r2(p.stock + add);
+          const logId = uid(), dStr = today();
+          n.stockLog.push({
+            id: logId, ts: new Date().toISOString(), d: dStr, productId: p.id, name: p.ta, kind: 'add',
+            delta: add, unit: p.baseUnit || 'pcs', boxes: b, ppb: pp, before, after: p.stock,
+            unitCost: p.cost, purchaseAmount: pCost, paymentMode: payMode, note: note.value.trim()
+          });
+          recordStockPurchaseExpense(n, {
+            productId: p.id, productName: pname(p), addedQty: add, unitCost: p.cost,
+            amount: pCost, paymentMode: payMode, d: dStr, stockLogId: logId, note: note.value.trim()
+          });
+        });
+        if (ok) { sh.close(); toast(t('as.done'), 'ok'); }
+      });
+    } })));
+}
+function prodForm(p) {
+  const ta = h('input', { type: 'text', maxlength: '60', value: p ? p.ta : '' }), en = h('input', { type: 'text', maxlength: '60', value: p ? p.en : '' });
+  const cat = h('select', {},
+    h('option', { value: 'general', text: t('cat.general') }),
+    h('option', { value: 'pan', text: t('cat.pan') }),
+    h('option', { value: 'drinks', text: t('cat.drinks') })
+  );
+  cat.value = p && VALID_CATS.has(p.category) ? p.category : 'general';
+  const sellType = h('select', {},
+    h('option', { value: 'unit', text: t('pf.stUnit') }),
+    h('option', { value: 'weight', text: t('pf.stWeight') })
+  );
+  sellType.value = p && p.sellType === 'weight' ? 'weight' : 'unit';
+  const baseUnit = h('select', {},
+    h('option', { value: 'kg', text: t('pf.buKg') }),
+    h('option', { value: 'L', text: t('pf.buL') })
+  );
+  baseUnit.value = p && p.baseUnit === 'L' ? 'L' : 'kg';
+  const baseUnitWrap = field(t('pf.baseUnit'), baseUnit);
+  const syncUnitVis = () => { baseUnitWrap.style.display = sellType.value === 'weight' ? 'block' : 'none'; };
+  sellType.addEventListener('change', syncUnitVis);
+  syncUnitVis();
+
+  const cost = numInput(p ? p.cost : ''), price = numInput(p ? p.price : ''), ppb = numInput(p ? p.ppb : '12', '12'), min = numInput(p ? (p.min ?? 5) : 5, '5');
+  const bx = numInput('', '0'), lo = numInput('', '0');
+  const er = h('div', { class: 'err-t', role: 'alert' });
+  const read = () => {
+    const st = sellType.value === 'weight' ? 'weight' : 'unit';
+    const bu = st === 'weight' ? (baseUnit.value === 'L' ? 'L' : 'kg') : 'pcs';
+    const o = {
+      ta: ta.value.trim(), en: en.value.trim(),
+      category: VALID_CATS.has(cat.value) ? cat.value : 'general',
+      sellType: st, baseUnit: bu, stockUnit: bu, unitConfigRequired: false,
+      cost: r2(pn(cost.value)), price: r2(pn(price.value)), ppb: Math.floor(pn(ppb.value)), min: r2(pn(min.value))
+    };
+    if (!o.ta && !o.en) { er.textContent = t('pf.eName'); return null; }
+    if (!o.ta) o.ta = o.en;
+    if (!o.en) o.en = o.ta;
+    if (isNaN(o.cost) || o.cost < 0) { er.textContent = t('pf.eCost'); return null; }
+    if (!(o.price > 0)) { er.textContent = t('pf.ePrice'); return null; }
+    if (!(o.ppb >= 1)) { er.textContent = t('as.eP'); return null; }
+    if (isNaN(o.min) || o.min < 0) o.min = 5;
+    er.textContent = ''; return o;
+  };
+  return { ta, en, cat, sellType, baseUnit, baseUnitWrap, cost, price, ppb, min, bx, lo, er, read };
+}
+function newProdSheet() {
+  const f = prodForm(null);
+  const payAmt = numInput('', '0');
+  let payMode = 'cash';
+  const btnCash = h('button', { type: 'button', text: t('as.pmCash') });
+  const btnSup = h('button', { type: 'button', text: t('as.pmSup') });
+  const pmSeg = h('div', { class: 'seg' }, btnCash, btnSup);
+  const syncPm = () => { btnCash.classList.toggle('on', payMode === 'cash'); btnSup.classList.toggle('on', payMode === 'supplier_credit'); };
+  btnCash.addEventListener('click', () => { payMode = 'cash'; syncPm(); });
+  btnSup.addEventListener('click', () => { payMode = 'supplier_credit'; syncPm(); });
+  syncPm();
+
+  const updCost = () => {
+    if (payAmt.dataset.manual === '1') return;
+    const c = pn(f.cost.value) || 0, pp = Math.max(1, Math.floor(pn(f.ppb.value) || 12)), b = Math.max(0, pn(f.bx.value) || 0), l = Math.max(0, pn(f.lo.value) || 0);
+    const stk = r3(b * pp + l);
+    payAmt.value = r2(stk * c);
+  };
+  payAmt.addEventListener('input', () => { payAmt.dataset.manual = '1'; });
+  [f.cost, f.ppb, f.bx, f.lo].forEach(i => i.addEventListener('input', updCost));
+
+  const sh = sheet(t('np.title'), h('div', {},
+    field(t('pf.ta'), f.ta), field(t('pf.en'), f.en),
+    field(t('pf.cat'), f.cat),
+    field(t('pf.sellType'), f.sellType),
+    f.baseUnitWrap,
+    h('div', { class: 'row' }, field(t('pf.cost'), f.cost), field(t('pf.price'), f.price)),
+    h('div', { class: 'row' }, field(t('pf.ppb'), f.ppb), field(t('pf.min'), f.min)),
+    h('div', { class: 'row' }, field(t('pf.boxes'), f.bx), field(t('pf.loose'), f.lo)),
+    field(t('as.payAmt'), payAmt),
+    h('div', { class: 'f' }, h('span', { text: t('as.payMode') }), pmSeg),
+    f.er,
+    h('button', { type: 'button', class: 'btn-pri btn-blk', text: t('pf.save'), onclick: async () => {
+      const o = f.read(); if (!o) return;
+      const pCost = r2(pn(payAmt.value) || 0);
+      if (isNaN(pCost) || pCost < 0) { f.er.textContent = t('as.ePay'); return; }
+      if (o.price < o.cost && !(await confirmDlg(t('pf.loss'), t('pf.yes')))) return;
+      const rawStk = Math.max(0, pn(f.bx.value) || 0) * o.ppb + Math.max(0, pn(f.lo.value) || 0);
+      const stock = o.sellType === 'weight' ? r3(rawStk) : r2(rawStk);
+      guard(() => { if (commit(n => {
+        const p = { id: uid(), ta: o.ta, en: o.en, category: o.category, sellType: o.sellType, baseUnit: o.baseUnit, stockUnit: o.stockUnit, unitConfigRequired: false, cost: o.cost, price: o.price, ppb: o.ppb, stock, min: o.min };
+        n.products.push(p);
+        if (stock > 0) {
+          const logId = uid(), dStr = today();
+          n.stockLog.push({
+            id: logId, ts: new Date().toISOString(), d: dStr, productId: p.id, name: p.ta, kind: 'initial',
+            delta: stock, unit: p.baseUnit, ppb: o.ppb, before: 0, after: stock, unitCost: o.cost, purchaseAmount: pCost, paymentMode: payMode, note: ''
+          });
+          recordStockPurchaseExpense(n, {
+            productId: p.id, productName: pname(p), addedQty: stock, unitCost: o.cost,
+            amount: pCost, paymentMode: payMode, d: dStr, stockLogId: logId, note: ''
+          });
+        }
+      })) { sh.close(); toast(t('np.done'), 'ok'); } });
+    } })));
+}
+function editProdSheet(pid) {
+  const p = db.products.find(x => x.id === pid); if (!p) return;
+  const f = prodForm(p);
+  const u = unitLbl(p.baseUnit);
+  const adj = numInput('', String(fmtQty(p, p.stock))), adjN = h('input', { type: 'text', maxlength: '100', placeholder: t('adj.reason.ph') }), adjE = h('div', { class: 'err-t', role: 'alert' });
+  const sh = sheet('✏️ ' + pname(p), h('div', {},
+    p.unitConfigRequired ? h('div', { class: 'note', text: t('ep.cfgWarn') }) : null,
+    field(t('pf.ta'), f.ta), field(t('pf.en'), f.en),
+    field(t('pf.cat'), f.cat),
+    field(t('pf.sellType'), f.sellType),
+    f.baseUnitWrap,
+    h('div', { class: 'row' }, field(t('pf.cost'), f.cost), field(t('pf.price'), f.price)),
+    h('div', { class: 'row' }, field(t('pf.ppb'), f.ppb), field(t('pf.min'), f.min)),
+    h('div', { class: 'sub', style: 'margin-bottom:8px', text: t('ep.hist') }), f.er,
+    h('button', { type: 'button', class: 'btn-pri btn-blk', text: t('ep.save'), onclick: async () => {
+      const o = f.read(); if (!o) return;
+      if (o.price < o.cost && !(await confirmDlg(t('pf.loss'), t('pf.yes')))) return;
+      guard(() => { if (commit(n => { const x = n.products.find(z => z.id === pid); if (!x) throw new Error(t('err.noProduct')); Object.assign(x, o); })) { sh.close(); toast(t('ep.saved'), 'ok'); } });
+    } }),
+    h('hr'), h('b', { text: t('adj.title') }), h('div', { class: 'sub', text: t('adj.cur', { n: fmtQty(p, p.stock), u }) }), h('div', { class: 'sp' }),
+    field(t('adj.actual'), adj), field(t('adj.reason'), adjN), adjE,
+    h('button', { type: 'button', class: 'btn-sec btn-blk', text: t('adj.go'), onclick: async () => {
+      const v = p.sellType === 'weight' ? r3(pn(adj.value)) : r2(pn(adj.value));
+      if (isNaN(v) || v < 0) { adjE.textContent = t('adj.eNum'); return; }
+      if (v === fmtQty(p, p.stock)) { adjE.textContent = t('adj.eSame'); return; }
+      if (!(await confirmDlg(t('adj.confirm', { name: pname(p), a: fmtQty(p, p.stock), b: v }), t('adj.yes')))) return;
+      guard(() => { if (commit(n => { const x = n.products.find(z => z.id === pid); if (!x) throw new Error(t('err.noProduct')); const before = x.stock; x.stock = v; n.stockLog.push({ id: uid(), ts: new Date().toISOString(), d: today(), productId: x.id, name: x.ta, kind: 'adjust', delta: r3(v - before), unit: x.baseUnit || 'pcs', before, after: v, note: adjN.value.trim() }); })) { sh.close(); toast(t('adj.done'), 'ok'); } });
+    } }),
+    h('hr'),
+    h('button', { type: 'button', class: 'btn-dan btn-blk', text: t('del.btn'), onclick: async () => {
+      if (!(await confirmDlg(t('del.confirm', { name: pname(p) }), t('del.yes'), true))) return;
+      guard(() => { if (commit(n => { n.products = n.products.filter(z => z.id !== pid); })) { sh.close(); toast(t('del.done')); } });
+    } })));
+}
+
+/* ================= REPORT TAB & DAILY SHOP EXPENSE TRACKER ================= */
+const EXP_CATS = ['Transport / Auto', 'Tea / Snacks', 'Carry Bags', 'Electricity', 'Rent', 'Loading / Unloading', 'Other'];
+let expCat = 'Transport / Auto';
+function renderExpCats() {
+  const box = $('#expCatChips'); box.replaceChildren();
+  EXP_CATS.forEach(c => box.append(h('button', {
+    type: 'button',
+    class: c === expCat ? 'on' : '',
+    text: t('exp.cat.' + c),
+    onclick: () => { expCat = c; renderExpCats(); }
+  })));
+}
+function saveShopExpense() {
+  const amt = r2(pn($('#expAmt').value));
+  const d = $('#expDate').value || today();
+  const note = $('#expNote').value.trim();
+  const fromCash = $('#expFromCash').checked;
+  let err = '';
+  if (!(amt > 0)) err = t('exp.eAmt');
+  else if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) err = t('exp.eDate');
+  $('#expErr').textContent = err;
+  if (err) return false;
+  const ok = commit(n => {
+    n.expenses = n.expenses || [];
+    n.expenses.push({
+      id: uid(),
+      expenseType: 'shop_expense',
+      source: 'manual',
+      amount: amt,
+      category: expCat,
+      note,
+      d,
+      month: d.slice(0, 7),
+      year: d.slice(0, 4),
+      paymentMode: fromCash ? 'cash' : 'non_cash',
+      cashDeducted: fromCash,
+      ts: new Date().toISOString()
+    });
+  });
+  if (ok) {
+    $('#expAmt').value = '';
+    $('#expNote').value = '';
+    $('#expDate').value = today();
+    toast(t('exp.done'), 'ok');
+  }
+  return ok;
+}
+function renderExpensesList() {
+  const box = $('#expList'); box.replaceChildren();
+  const list = (db.expenses || []).filter(e => e.status !== 'deleted').slice().sort((a, b) => (b.d || '').localeCompare(a.d || '') || (b.ts || '').localeCompare(a.ts || '')).slice(0, 25);
+  if (!list.length) { box.append(h('div', { class: 'empty', text: t('exp.empty') })); return; }
+  list.forEach(e => {
+    const catLbl = T['exp.cat.' + e.category] ? t('exp.cat.' + e.category) : e.category;
+    const title = e.expenseType === 'stock_purchase' ? (e.productName || catLbl) : catLbl;
+    const modeTag = e.paymentMode === 'supplier_credit' ? t('exp.supTag') : e.cashDeducted ? t('exp.cashTag') : t('exp.nonCashTag');
+    box.append(h('div', { class: 'tx', style: 'align-items:center' },
+      h('div', { class: 'a' },
+        h('div', { class: 't1', text: (e.expenseType === 'stock_purchase' ? '📦 ' : '💸 ') + title }),
+        h('div', { class: 't2', text: fmtD(e.d) + ' · ' + modeTag + (e.note ? ' · ' + e.note : '') })),
+      h('div', { style: 'display:flex;align-items:center;gap:8px' },
+        h('div', { class: 'b neg', text: '-' + fmt(e.amount) }),
+        h('button', { type: 'button', class: 'btn-dan', style: 'min-height:40px;padding:0 10px', text: '🗑', onclick: async () => {
+          if (!(await confirmDlg(t('exp.delConfirm'), t('del.yes'), true))) return;
+          guard(() => { if (commit(n => { n.expenses = (n.expenses || []).filter(z => z.id !== e.id); })) toast(t('exp.delDone')); });
+        } }))));
+  });
+}
+
+let repPeriod = 'today';
+function calcStockInvestment() {
+  const recordedLogIds = new Set();
+  let totalPurchased = 0;
+  let hasPurchases = false;
+  for (const e of (db.expenses || [])) {
+    if (!e || e.status === 'deleted') continue;
+    if (e.expenseType === 'stock_purchase') {
+      totalPurchased += Number(e.amount) || 0;
+      hasPurchases = true;
+      if (e.stockLogId) recordedLogIds.add(e.stockLogId);
+    }
+  }
+  for (const l of (db.stockLog || [])) {
+    if (!l || (l.kind !== 'add' && l.kind !== 'initial')) continue;
+    if (recordedLogIds.has(l.id)) continue;
+    if (l.purchaseAmount != null && isFinite(l.purchaseAmount)) {
+      totalPurchased += Number(l.purchaseAmount);
+      hasPurchases = true;
+    } else if (l.unitCost != null && l.delta > 0) {
+      totalPurchased += r2(Number(l.unitCost) * Number(l.delta));
+      hasPurchases = true;
+    }
+  }
+  const prodMap = Object.create(null);
+  let remainingStockValue = 0;
+  for (const p of db.products) {
+    prodMap[p.id] = p;
+    remainingStockValue += Math.max(0, r3(p.stock)) * Math.max(0, r2(p.cost));
+  }
+  let soldCostRecovered = 0;
+  let allGrossProfit = 0;
+  for (const x of db.txns) {
+    if (x.status !== 'active' || x.type !== 'sale') continue;
+    const prod = x.productId ? prodMap[x.productId] : null;
+    const itemCost = x.cost != null && isFinite(x.cost) ? Number(x.cost) : (Number(x.qty) || 0) * (prod ? Number(prod.cost) || 0 : 0);
+    soldCostRecovered += itemCost;
+    allGrossProfit += Number(x.profit) || 0;
+  }
+  let allShopExpenses = 0;
+  for (const e of (db.expenses || [])) {
+    if (!e || e.status === 'deleted' || e.expenseType === 'stock_purchase') continue;
+    allShopExpenses += Number(e.amount) || 0;
+  }
+  return {
+    totalPurchased: r2(totalPurchased),
+    hasPurchases,
+    soldCostRecovered: r2(soldCostRecovered),
+    netProfitEarned: r2(allGrossProfit - allShopExpenses),
+    remainingStockValue: r2(remainingStockValue)
+  };
+}
+function renderTodaySummary4() {
+  const s = stats(today());
+  const st = (l, v, c) => h('div', { class: 'stat' }, h('div', { class: 'l', text: l }), h('div', { class: 'v ' + (c || ''), text: fmt(v) }));
+  $('#repToday4').replaceChildren(
+    h('div', { class: 'card' },
+      h('h2', { text: t('rp.today4') }),
+      h('div', { class: 'sum4' },
+        st(t('rp.sales'), s.total),
+        st(t('rp.netProfit'), s.netProfit, s.netProfit >= 0 ? 'pos' : 'neg'),
+        st(t('rp.totalExp'), s.totalExpenses, 'neg'),
+        st(t('rp.drawer'), s.drawer, s.drawer >= 0 ? 'pos' : 'neg'))));
+}
+function renderStockInvestmentCard() {
+  const inv = calcStockInvestment();
+  $('#repStockInv').replaceChildren(
+    h('div', { class: 'card' },
+      h('h2', { text: t('inv.title') }),
+      h('div', { class: 'inv-row' },
+        h('div', {}, h('div', { class: 'il', text: t('inv.purchased') }), !inv.hasPurchases ? h('div', { class: 'sub', text: t('inv.noPurchNote') }) : null),
+        h('div', { class: 'iv', text: fmt(inv.totalPurchased) })),
+      h('div', { class: 'inv-row' },
+        h('div', { class: 'il', text: t('inv.recovered') }),
+        h('div', {},
+          h('div', { class: 'iv', text: fmt(inv.soldCostRecovered) }),
+          h('div', { class: 'inv-prof', text: t('inv.netProfit', { amt: fmt(inv.netProfitEarned) }) }))),
+      h('div', { class: 'inv-row' },
+        h('div', { class: 'il', text: t('inv.remaining') }),
+        h('div', { class: 'iv amb', text: fmt(inv.remainingStockValue) }))));
+}
+function statBlock(title, s) {
+  const st = (l, v, c) => h('div', { class: 'stat' }, h('div', { class: 'l', text: l }), h('div', { class: 'v ' + (c || ''), text: fmt(v) }));
+  return h('div', { class: 'card' }, h('h2', { text: title }),
+    h('div', { class: 'stats' },
+      st(t('rp.sales'), s.total), st(t('rp.netProfit'), s.netProfit, s.netProfit >= 0 ? 'pos' : 'neg'),
+      st(t('rp.cash'), s.cash), st(t('rp.credit'), s.credit, 'amb'),
+      st(t('rp.grossProfit'), s.grossProfit, 'pos'), st(t('rp.rep'), s.repCash),
+      st(t('rp.stockPurch'), s.stockPurchased, 'neg'), st(t('rp.shopExp'), s.shopExpenses, 'neg'),
+      st(t('rp.drawer'), s.drawer, s.drawer >= 0 ? 'pos' : 'neg')));
+}
+function renderStats() {
+  const d = $('#rdate').value || today();
+  document.querySelectorAll('#repPeriodSeg button').forEach(b => b.classList.toggle('on', b.dataset.period === repPeriod));
+  let prefix = d, title = '📅 ' + fmtD(d);
+  if (repPeriod === 'month') { prefix = d.slice(0, 7); title = t('rp.month', { m: prefix }); }
+  else if (repPeriod === 'year') { prefix = d.slice(0, 4); title = t('rp.year', { y: prefix }); }
+  $('#repStats').replaceChildren(statBlock(title, stats(prefix)));
+}
+function galla() { const d = $('#rdate').value || today(); const s = stats(d); return { d, s, exp: s.drawer }; }
+function renderGalla() {
+  const { d, s, exp } = galla();
+  const kv = (a, b, cls) => h('div', { class: 'kv' }, h('span', { text: a }), h('b', { class: cls || '', text: b }));
+  $('#gallaExp').replaceChildren(
+    kv(t('g.date'), fmtD(d)),
+    kv(t('g.cashSales'), fmt(s.cash)),
+    kv(t('g.cashRep'), fmt(s.repCash)),
+    kv(t('g.cashStock'), '-' + fmt(s.cashStockPurchased), 'neg'),
+    kv(t('g.cashExp'), '-' + fmt(s.cashShopExpenses), 'neg'),
+    kv(t('g.expected'), fmt(exp), exp >= 0 ? 'pos' : 'neg'));
+  const c = db.closings.find(x => x.date === d);
+  $('#gSaved').textContent = c ? t('g.saved', { c: fmt(c.counted), d: fmt(c.diff) }) : '';
+  updDiff();
+}
+function updDiff() {
+  const box = $('#gallaDiff'), v = pn($('#counted').value);
+  box.replaceChildren(); if (isNaN(v)) return;
+  const diff = r2(v - galla().exp);
+  if (diff === 0) box.append(h('div', { class: 'diff m', text: t('g.match') }));
+  else if (diff < 0) box.append(h('div', { class: 'diff s', text: t('g.short', { amt: fmt(-diff) }) }));
+  else box.append(h('div', { class: 'diff x', text: t('g.extra', { amt: fmt(diff) }) }));
+}
+function saveClosing() {
+  const v = pn($('#counted').value); if (isNaN(v) || v < 0) { toast(t('g.err'), 'err'); return; }
+  const { d, exp } = galla(), exists = db.closings.some(x => x.date === d);
+  (async () => {
+    if (exists && !(await confirmDlg(t('g.exists', { d: fmtD(d) }), t('g.yes')))) return;
+    guard(() => { if (commit(n => {
+      n.closings = n.closings.filter(x => x.date !== d);
+      n.closings.push({ id: uid(), date: d, expected: exp, counted: r2(v), diff: r2(v - exp), note: $('#gNote').value.trim(), ts: new Date().toISOString() });
+    })) toast(t('g.done'), 'ok'); });
+  })();
+}
+function renderTx() {
+  const box = $('#txList'); box.replaceChildren();
+  const list = db.txns.slice().sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, 40);
+  if (!list.length) { box.append(h('div', { class: 'empty', text: t('tx.empty') })); return; }
+  list.forEach(x => {
+    const isRev = x.type === 'reversal', sale = x.type === 'sale', pay = x.type === 'payment';
+    const title = isRev ? t('tx.revTitle') : pay ? t('tx.payTitle', { name: x.customerName }) : (x.method === 'cash' ? '💵 ' : '📒 ') + tname(x);
+    const meth = sale ? ' · ' + t(x.method === 'cash' ? 'm.cash' : 'm.credit') : pay ? ' · ' + t(x.method === 'cash' ? 'm.cash' : 'm.upi') : '';
+    box.append(h('div', { class: 'tx' + (x.status === 'reversed' ? ' rev' : ''), onclick: () => txDetail(x.id) },
+      h('div', { class: 'a' }, h('div', { class: 't1', text: title }), h('div', { class: 't2', text: fmtDT(x.ts) + ' · ' + t('ty.' + x.type) + meth + (x.status === 'reversed' ? ' · ' + t('tx.cancelled') : '') })),
+      h('div', { class: 'b' }, h('div', { text: fmt(x.total) }), sale ? h('div', { class: 'sub pos', text: t('tx.profit', { amt: fmt(x.profit) }) }) : null)));
+  });
+}
+function txDetail(id) {
+  const x = db.txns.find(z => z.id === id); if (!x) return;
+  const rows = [[t('d.type'), t('ty.' + x.type)], [t('d.time'), new Date(x.ts).toLocaleString(loc())], [t('d.status'), t(x.status === 'active' ? 'd.active' : 'd.reversed')]];
+  if (x.type === 'sale') rows.push([t('d.item'), tname(x)], [t('d.qty'), r3(x.qty) + (x.unit ? ' ' + unitLbl(x.unit) : '')], [t('d.cost'), fmt(x.cost)], [t('d.price'), fmt(x.price)], [t('d.total'), fmt(x.total)], [t('d.profit'), fmt(x.profit)], [t('d.method'), t(x.method === 'cash' ? 'm.cash' : 'm.credit')], x.customerName ? [t('d.cust'), x.customerName] : null);
+  if (x.type === 'payment') rows.push([t('d.cust'), x.customerName], [t('d.amount'), fmt(x.total)], [t('d.method'), t(x.method === 'cash' ? 'm.cash' : 'm.upi')], x.note ? [t('d.note'), x.note] : null);
+  if (x.type === 'reversal') rows.push([t('d.ref'), x.refId], [t('d.amount'), fmt(x.total)]);
+  rows.push(['ID', x.id]);
+  const dl = h('dl', { class: 'dl' }); rows.filter(Boolean).forEach(r => dl.append(h('dt', { text: r[0] }), h('dd', { text: String(r[1]) })));
+  const body = h('div', {}, dl);
+  if (x.customerId && (x.type === 'payment' || (x.type === 'sale' && x.method === 'credit'))) {
+    body.append(h('button', { type: 'button', class: 'btn-bill btn-blk', style: 'margin-bottom:8px', text: t('cu.billBtn'), onclick: () => shareHindiBillPng(x.customerId, x.id) }));
+  }
+  if (x.status === 'active' && (x.type === 'sale' || x.type === 'payment')) {
+    body.append(h('button', { type: 'button', class: 'btn-dan btn-blk', text: t('d.undo'), onclick: async () => {
+      if (!(await confirmDlg(t('d.undoConfirm'), t('d.undoYes'), true))) return;
+      guard(() => { if (reverseTx(id)) { sh.close(); toast(t('d.undone'), 'ok'); } });
+    } }));
+  }
+  const sh = sheet(t('d.title'), body);
+}
+function reverseTx(id) {
+  return commit(n => {
+    const x = n.txns.find(z => z.id === id);
+    if (!x || x.status !== 'active' || (x.type !== 'sale' && x.type !== 'payment')) throw new Error(t('err.noUndo'));
+    x.status = 'reversed'; x.reversedAt = new Date().toISOString();
+    if (x.type === 'sale' && x.stockDeducted && x.productId) {
+      const p = n.products.find(z => z.id === x.productId);
+      if (p) p.stock = p.sellType === 'weight' ? r3(p.stock + x.qty) : r2(p.stock + x.qty);
+    }
+    if (x.type === 'sale' && x.method === 'credit' && x.customerId && balanceOf(n, x.customerId) < -0.0001) throw new Error(t('err.laterPay'));
+    n.txns.push({ id: uid(), type: 'reversal', ts: new Date().toISOString(), d: today(), status: 'active', refId: x.id, total: x.total, profit: 0, qty: 0, customerId: null });
+  });
+}
+function renderBkWarn() {
+  const box = $('#bkWarn'); box.replaceChildren();
+  const lb = db.settings.lastBackup, days = lb ? (Date.now() - new Date(lb).getTime()) / 864e5 : Infinity;
+  if (db.txns.length && days > 7) box.append(h('div', { class: 'note red', text: lb ? t('bk.warnDays', { n: Math.floor(days) }) : t('bk.warnNever') }));
+}
+function renderReport() { renderBkWarn(); renderTodaySummary4(); renderStockInvestmentCard(); renderExpCats(); renderStats(); renderGalla(); renderExpensesList(); renderTx(); }
+
+/* ---- backup / restore ---- */
+function backupBlob() { return new Blob([JSON.stringify({ app: 'anna-store', schema: SCHEMA, exportedAt: new Date().toISOString(), data: db }, null, 1)], { type: 'application/json' }); }
+function markBackup() { const n = clone(db); n.settings.lastBackup = new Date().toISOString(); n.settings.lastSavedAt = n.settings.lastBackup; if (save(n)) { db = n; renderBkWarn(); renderSaveInd(); } }
+function downloadBackup() {
+  const url = URL.createObjectURL(backupBlob()), a = h('a', { href: url, download: 'anna-store-backup-' + today() + '.json' });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+  markBackup(); toast(t('bk.done'), 'ok');
+}
+async function shareBackup() {
+  const file = new File([backupBlob()], 'anna-store-backup-' + today() + '.json', { type: 'application/json' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: t('app.title') }); markBackup(); } catch (e) { if (e.name !== 'AbortError') toast(t('bk.shareFail'), 'err'); }
+  } else { toast(t('bk.noShare'), 'err'); }
+}
+function waDaily() {
+  const d = $('#rdate').value || today(), s = stats(d);
+  const msg = [
+    t('wa.title'),
+    t('wa.date') + ': ' + fmtD(d),
+    t('wa.total') + ': ' + fmt(s.total),
+    t('wa.cash') + ': ' + fmt(s.cash),
+    t('wa.credit') + ': ' + fmt(s.credit),
+    t('wa.profit') + ': ' + fmt(s.profit),
+    t('wa.rep') + ': ' + fmt(s.repCash),
+    t('wa.stockPurch') + ': ' + fmt(s.stockPurchased),
+    t('wa.shopExp') + ': ' + fmt(s.shopExpenses),
+    t('wa.pend') + ': ' + fmt(totalPending()),
+    t('wa.drawer') + ': ' + fmt(s.drawer)
+  ].join('\n');
+  downloadBackup();
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+}
+function restoreFile(file) {
+  const rd = new FileReader();
+  rd.onerror = () => toast(t('rs.readErr'), 'err');
+  rd.onload = () => {
+    let o; try { o = JSON.parse(rd.result); } catch (e) { toast(t('rs.badJson'), 'err'); return; }
+    if (!o || o.app !== 'anna-store' || typeof o.schema !== 'number') { toast(t('rs.notBackup'), 'err'); return; }
+    if (o.schema > SCHEMA) { toast(t('rs.newer'), 'err'); return; }
+    if (!dbOk(o.data)) { toast(t('rs.corrupt'), 'err'); return; }
+    const d = o.data, dl = h('dl', { class: 'dl' });
+    [[t('rs.date'), o.exportedAt ? new Date(o.exportedAt).toLocaleString(loc()) : '—'], [t('rs.products'), d.products.length], [t('rs.custs'), d.customers.length], [t('rs.txns'), d.txns.length], [t('rs.expenses'), (d.expenses || []).length]].forEach(r => dl.append(h('dt', { text: r[0] }), h('dd', { text: String(r[1]) })));
+    const sh = sheet(t('rs.title'), h('div', {}, dl, h('div', { class: 'note red', text: t('rs.warn') }),
+      h('button', { type: 'button', class: 'btn-dan btn-blk', text: t('rs.go'), onclick: async () => {
+        if (!(await confirmDlg(t('rs.confirm'), t('rs.confirmYes'), true))) return;
+        let safe = false; try { localStorage.setItem(KEY + '_safety_' + Date.now(), JSON.stringify(db)); safe = true; } catch (e) {}
+        if (!safe) downloadBackup();
+        const nd = migrate(clone(d));
+        nd.settings.lastSavedAt = new Date().toISOString();
+        if (!dbOk(nd) || !save(nd)) { toast(t('rs.fail'), 'err'); return; }
+        db = nd; sh.close(); renderAll(); toast(t('rs.ok'), 'ok');
+      } })));
+  };
+  rd.readAsText(file);
+}
+
+/* ================= INLINE PWA MANIFEST & ICON GENERATION ================= */
+function initInlinePwa() {
+  try {
+    let iconUrl = $('#app-icon').getAttribute('href');
+    const cv = document.createElement('canvas');
+    cv.width = 192; cv.height = 192;
+    const ctx = cv.getContext && cv.getContext('2d');
+    if (ctx) {
+      ctx.fillStyle = '#0f766e';
+      ctx.fillRect(0, 0, 192, 192);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 96px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('அ', 96, 102);
+      iconUrl = cv.toDataURL('image/png');
+      $('#app-icon').setAttribute('href', iconUrl);
+      $('#app-apple-icon').setAttribute('href', iconUrl);
+    }
+    const manifest = {
+      name: 'அண்ணா கடை — Anna Store',
+      short_name: 'Anna Store',
+      description: 'Offline kirana shop POS, stock and udhaar ledger',
+      start_url: '.',
+      display: 'standalone',
+      background_color: '#f1f5f9',
+      theme_color: '#0f766e',
+      icons: [{ src: iconUrl, sizes: '192x192', type: iconUrl.startsWith('data:image/png') ? 'image/png' : 'image/svg+xml' }]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  } catch (e) {}
+}
+
+/* ================= RENDER ALL, LANGUAGE SWITCH & INIT ================= */
+function renderAll() { renderSummary(); renderCatBar(); renderQsSelect(); renderDemoNote(); renderGrid(); renderCust(); renderStockList(); renderReport(); }
+function setNet() { const n = $('#net'); n.textContent = t(navigator.onLine ? 'net.on' : 'net.off'); n.classList.toggle('off', !navigator.onLine); }
+function applyStatic() {
+  document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(e => e.setAttribute('placeholder', t(e.dataset.i18nPh)));
+  document.querySelectorAll('[data-i18n-aria]').forEach(e => e.setAttribute('aria-label', t(e.dataset.i18nAria)));
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  document.documentElement.lang = lang;
+  document.title = t('app.title');
+  setNet();
+}
+function setLang(l) {
+  if (l === lang) return;
+  lang = l;
+  try { localStorage.setItem(LK, l); } catch (e) {}
+  $('#qsErr').textContent = '';
+  if (undoState && !undoState.used) {
+    $('#undoMsg').textContent = t('undo.saved');
+    $('#undoBtn').textContent = t('undo.btn');
+  }
+  applyStatic(); renderAll();
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.id === 'tab-' + b.dataset.tab));
+  window.scrollTo(0, 0);
+}));
+$('#q').addEventListener('input', renderGrid);
+$('#cq').addEventListener('input', renderCust);
+$('#sq').addEventListener('input', renderStockList);
+$('#qsAmt').addEventListener('input', updQsCalc);
+$('#qsProd').addEventListener('change', updQsCalc);
+$('#qsCash').addEventListener('click', () => guard(() => quickSale('cash')));
+$('#qsCred').addEventListener('click', () => { if (readQuick()) pickCustomer(sel => quickSale('credit', sel)); });
+$('#undoBtn').addEventListener('click', () => guard(triggerUndo));
+$('#addCust').addEventListener('click', addCustSheet);
+$('#stkAdd').addEventListener('click', () => addStockSheet());
+$('#prodNew').addEventListener('click', newProdSheet);
+$('#rdate').value = today();
+$('#rdate').addEventListener('change', () => { if (!$('#rdate').value) $('#rdate').value = today(); renderStats(); renderGalla(); });
+document.querySelectorAll('#repPeriodSeg button').forEach(b => b.addEventListener('click', () => { repPeriod = b.dataset.period; renderStats(); }));
+$('#expDate').value = today();
+$('#expSave').addEventListener('click', () => guard(saveShopExpense));
+$('#counted').addEventListener('input', updDiff);
+$('#gSave').addEventListener('click', saveClosing);
+$('#bkDl').addEventListener('click', downloadBackup);
+$('#bkShare').addEventListener('click', shareBackup);
+$('#bkWa').addEventListener('click', waDaily);
+$('#bkRestore').addEventListener('click', () => $('#bkFile').click());
+$('#bkFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) restoreFile(f); });
+addEventListener('online', setNet); addEventListener('offline', setNet);
+addEventListener('resize', syncStickyOffset);
+
+initInlinePwa();
+applyStatic();
+renderAll();
+try {
+  if (navigator.storage && navigator.storage.persist) {
+    navigator.storage.persist().catch(() => {});
+  }
+} catch (e) {}
+</script>
+</body>
+</html>
