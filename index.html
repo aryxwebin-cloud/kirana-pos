@@ -95,6 +95,10 @@ details.acc .acc-b{padding:0 12px 12px}
 .note{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:12px;padding:10px;font-size:13px;margin-bottom:10px}
 .note.red{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}
 .cc{border-left:6px solid var(--amb)}
+.cc.warn7{border-left:6px solid #d97706;background:#fffbeb}
+.cc.over30{border-left:6px solid var(--err);background:#fef2f2}
+.badge.warn7{background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+.badge.over30{background:var(--err);color:#fff}
 .cc .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .cc .nm{font-weight:800;font-size:17px;overflow-wrap:anywhere}
 .cc .ph{font-size:13px;color:var(--mut)}
@@ -198,6 +202,7 @@ nav button.on.ud{color:var(--amb-d);background:#fffbeb;box-shadow:inset 0 3px 0 
         <input id="cq" type="search" data-i18n-ph="c.search.ph" autocomplete="off" data-i18n-aria="c.search.ph">
         <button type="button" class="btn-cred" id="addCust" style="flex:0 0 auto" data-i18n="c.new"></button>
       </div>
+      <div class="chips" id="udFilterChips" style="margin:10px 0 0"></div>
     </div>
     <div id="custList"></div>
   </section>
@@ -394,6 +399,9 @@ const T = {
 'cu.last':['Last: {d}','கடைசி: {d}'],'cu.none':['No transactions','பரிவர்த்தனை இல்லை'],'cu.empty1':['No customers yet. Tap ➕ New.','இன்னும் வாடிக்கையாளர் இல்லை. ➕ புதிய என்பதை தட்டுங்கள்.'],'cu.empty2':['No match found','யாரும் கிடைக்கவில்லை'],
 'cu.jama':['💰 Payment','💰 வரவு'],'cu.wa':['📲 WhatsApp','📲 WhatsApp'],'cu.hist':['History','வரலாறு'],
 'cu.billBtn':['🧾 Send Bill Image (हिंदी)','🧾 Send Bill Image (हिंदी)'],
+'cu.fAll':['All ({n})','அனைத்தும் ({n})'],'cu.f7':['⏰ 7+ Days ({n})','⏰ 7+ நாட்கள் ({n})'],'cu.f30':['🚨 1 Month+ ({n})','🚨 1 மாதம்+ ({n})'],
+'cu.d7':['⏰ {d} days pending','⏰ {d} நாட்கள் நிலுவை'],'cu.d30':['🚨 {d} days overdue (1M+)','🚨 {d} நாட்கள் தாமதம் (1 மாதம்+)'],
+'cu.emptyFilter':['No customers in this overdue filter','இந்த காலக்கெடு பட்டியலில் யாரும் இல்லை'],
 'ac.title':['➕ New customer','➕ புதிய வாடிக்கையாளர்'],'ac.save':['💾 Save Changes','💾 மாற்றங்களை சேமி'],'ac.dup':['⚠️ This number already exists: {name}','⚠️ இந்த எண் ஏற்கனவே உள்ளது: {name}'],'ac.done':['✅ Customer saved to Device','✅ வாடிக்கையாளர் சாதனத்தில் சேமிக்கப்பட்டார்'],
 'pay.title':['💰 Payment — {name}','💰 வரவு — {name}'],'pay.due':['Outstanding: {amt}','நிலுவை: {amt}'],'pay.amt':['Amount received ₹','பெற்ற தொகை ₹'],'pay.full':['Full amount {amt}','முழு தொகை {amt}'],
 'pay.date':['Date','தேதி'],'pay.method':['Method','முறை'],'pay.note':['Note (optional)','குறிப்பு (விருப்பம்)'],'pay.cash':['💵 Cash','💵 ரொக்கம்'],'pay.upi':['📱 UPI / Online','📱 UPI / ஆன்லைன்'],
@@ -1102,19 +1110,70 @@ function pickCustomer(onPick) {
 }
 
 /* ================= UDHAAR TAB & HINDI-ONLY REMINDERS / BILL PNG ================= */
+let udFilter = 'all';
 function lastTxDate(cid) {
   let m = ''; for (const x of db.txns) if (x.status === 'active' && x.customerId === cid && x.ts > m) m = x.ts; return m;
 }
+function overdueDaysOf(d, cid) {
+  const bal = balanceOf(d, cid);
+  if (bal <= 0) return 0;
+  const credits = [];
+  let paid = 0;
+  for (const x of d.txns) {
+    if (x.status !== 'active' || x.customerId !== cid) continue;
+    if (x.type === 'sale' && x.method === 'credit') credits.push(x);
+    else if (x.type === 'payment') paid += Number(x.total) || 0;
+  }
+  credits.sort((a, b) => (a.d || '').localeCompare(b.d || '') || (a.ts || '').localeCompare(b.ts || ''));
+  let oldestDate = null;
+  for (const cr of credits) {
+    const amt = Number(cr.total) || 0;
+    if (paid >= amt - 0.0001) { paid -= amt; }
+    else { oldestDate = cr.d; break; }
+  }
+  if (!oldestDate) return 0;
+  const t0 = new Date(oldestDate + 'T00:00:00').getTime();
+  const t1 = new Date(today() + 'T00:00:00').getTime();
+  return Math.max(0, Math.floor((t1 - t0) / 86400000));
+}
 function renderCust() {
   const q = $('#cq').value.trim().toLowerCase(), box = $('#custList'); box.replaceChildren();
-  const list = db.customers.filter(c => !q || c.name.toLowerCase().includes(q) || c.phone.includes(q))
-    .map(c => ({ c, b: balanceOf(db, c.id) })).sort((a, b) => b.b - a.b || a.c.name.localeCompare(b.c.name));
-  if (!list.length) { box.append(h('div', { class: 'card empty', text: db.customers.length ? t('cu.empty2') : t('cu.empty1') })); return; }
-  list.forEach(({ c, b }) => {
+  const allRows = db.customers.map(c => {
+    const b = balanceOf(db, c.id);
+    const days = b > 0 ? overdueDaysOf(db, c.id) : 0;
+    return { c, b, days };
+  });
+  const cAll = allRows.length;
+  const c7 = allRows.filter(r => r.b > 0 && r.days >= 7).length;
+  const c30 = allRows.filter(r => r.b > 0 && r.days >= 30).length;
+  const fBox = $('#udFilterChips');
+  if (fBox) {
+    fBox.replaceChildren(
+      h('button', { type: 'button', class: udFilter === 'all' ? 'on' : '', text: t('cu.fAll', { n: cAll }), onclick: () => { udFilter = 'all'; renderCust(); } }),
+      h('button', { type: 'button', class: udFilter === '7' ? 'on' : '', text: t('cu.f7', { n: c7 }), onclick: () => { udFilter = '7'; renderCust(); } }),
+      h('button', { type: 'button', class: udFilter === '30' ? 'on' : '', text: t('cu.f30', { n: c30 }), onclick: () => { udFilter = '30'; renderCust(); } })
+    );
+  }
+  const list = allRows
+    .filter(r => (!q || r.c.name.toLowerCase().includes(q) || r.c.phone.includes(q)))
+    .filter(r => udFilter === '30' ? (r.b > 0 && r.days >= 30) : udFilter === '7' ? (r.b > 0 && r.days >= 7) : true)
+    .sort((a, b) => (b.days >= 30) - (a.days >= 30) || b.days - a.days || b.b - a.b || a.c.name.localeCompare(b.c.name));
+  if (!list.length) {
+    const msg = !db.customers.length ? t('cu.empty1') : (udFilter !== 'all' && !q) ? t('cu.emptyFilter') : t('cu.empty2');
+    box.append(h('div', { class: 'card empty', text: msg }));
+    return;
+  }
+  list.forEach(({ c, b, days }) => {
     const last = lastTxDate(c.id);
-    box.append(h('div', { class: 'card cc' },
+    const cls = days >= 30 ? ' over30' : days >= 7 ? ' warn7' : '';
+    const ageBadge = days >= 30
+      ? h('span', { class: 'badge over30', text: t('cu.d30', { d: days }) })
+      : days >= 7
+      ? h('span', { class: 'badge warn7', text: t('cu.d7', { d: days }) })
+      : null;
+    box.append(h('div', { class: 'card cc' + cls, 'data-cid': c.id },
       h('div', { class: 'top' },
-        h('div', {}, h('div', { class: 'nm', text: c.name }), h('div', { class: 'ph', text: '📞 ' + c.phone }), h('div', { class: 'sub', text: last ? t('cu.last', { d: fmtDT(last) }) : t('cu.none') })),
+        h('div', {}, h('div', { class: 'nm', text: c.name }), h('div', { class: 'ph', text: '📞 ' + c.phone }), h('div', { class: 'sub', text: last ? t('cu.last', { d: fmtDT(last) }) : t('cu.none') }), ageBadge),
         h('div', { class: 'bal ' + (b > 0 ? 'due' : 'zero'), text: fmt(b) })),
       h('div', { class: 'acts' },
         h('button', { type: 'button', class: 'btn-cred', disabled: b <= 0, text: t('cu.jama'), onclick: () => paySheet(c.id) }),
@@ -1179,7 +1238,7 @@ function reminderTextHindi(name, bal) {
   const b = r2(bal).toLocaleString('en-IN', { maximumFractionDigits: 2 });
   return 'नमस्ते ' + name + ' जी, अन्ना किराना स्टोर पर आपका ₹' + b + ' उधार बाकी है। कृपया अपनी सुविधा अनुसार भुगतान करें। धन्यवाद! 🙏';
 }
-function billTextHindi(c, bal) {
+function billTextHindi(c, bal, days) {
   const allCustTx = db.txns.filter(x => x.status === 'active' && x.customerId === c.id && (x.type === 'payment' || (x.type === 'sale' && x.method === 'credit'))).sort((a, b) => b.ts.localeCompare(a.ts));
   let totalUdhaar = 0, totalPaid = 0;
   allCustTx.forEach(x => { if (x.type === 'sale') totalUdhaar += x.total; else if (x.type === 'payment') totalPaid += x.total; });
@@ -1200,7 +1259,13 @@ function billTextHindi(c, bal) {
   if (totalPaid > 0) lines.push('प्राप्त भुगतान: ₹' + f(totalPaid));
   lines.push('*वर्तमान बाकी राशि: ₹' + f(bal) + '*');
   lines.push('');
-  lines.push('नमस्ते ' + c.name + ' जी, कृपया अपनी सुविधा अनुसार भुगतान करें। धन्यवाद! 🙏');
+  if (days >= 30) {
+    lines.push('🚨 नमस्ते ' + c.name + ' जी, आपका उधार *' + days + ' दिन (1 महीने से अधिक)* से बाकी है। कृपया जल्द भुगतान करें। धन्यवाद! 🙏');
+  } else if (days >= 7) {
+    lines.push('⏰ नमस्ते ' + c.name + ' जी, आपका उधार *' + days + ' दिन* से बाकी है। कृपया समय पर भुगतान करें। धन्यवाद! 🙏');
+  } else {
+    lines.push('नमस्ते ' + c.name + ' जी, कृपया अपनी सुविधा अनुसार भुगतान करें। धन्यवाद! 🙏');
+  }
   return lines.join('\n');
 }
 function sendHindiWhatsApp(cid) {
@@ -1208,7 +1273,8 @@ function sendHindiWhatsApp(cid) {
   const phone = cleanPhone(c.phone), bal = balanceOf(db, cid);
   if (!validPhone(phone)) { toast(t('rm.noPhone'), 'err'); return; }
   if (bal <= 0) { toast(t('rm.noDue'), 'ok'); return; }
-  window.open('https://wa.me/91' + phone + '?text=' + encodeURIComponent(billTextHindi(c, bal)), '_blank', 'noopener');
+  const days = overdueDaysOf(db, cid);
+  window.open('https://wa.me/91' + phone + '?text=' + encodeURIComponent(billTextHindi(c, bal, days)), '_blank', 'noopener');
 }
 
 /* Hindi-only Bill / Udhaar Statement PNG Generator */
