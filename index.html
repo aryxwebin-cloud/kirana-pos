@@ -1119,9 +1119,7 @@ function renderCust() {
       h('div', { class: 'acts' },
         h('button', { type: 'button', class: 'btn-cred', disabled: b <= 0, text: t('cu.jama'), onclick: () => paySheet(c.id) }),
         h('button', { type: 'button', class: 'btn-wa', text: t('cu.wa'), onclick: () => sendHindiWhatsApp(c.id) }),
-        h('button', { type: 'button', class: 'btn-sec', 'aria-label': t('cu.hist'), style: 'padding:0', text: '📜', onclick: () => histSheet(c.id) })),
-      h('div', { class: 'acts2' },
-        h('button', { type: 'button', class: 'btn-bill btn-blk', text: t('cu.billBtn'), onclick: () => shareHindiBillPng(c.id) }))));
+        h('button', { type: 'button', class: 'btn-sec', 'aria-label': t('cu.hist'), style: 'padding:0', text: '📜', onclick: () => histSheet(c.id) }))));
   });
 }
 function addCustSheet() {
@@ -1166,7 +1164,9 @@ function paySheet(cid) {
 function histSheet(cid) {
   const c = db.customers.find(x => x.id === cid); if (!c) return;
   const list = db.txns.filter(x => x.customerId === cid && (x.type === 'payment' || (x.type === 'sale' && x.method === 'credit'))).sort((a, b) => b.ts.localeCompare(a.ts));
-  const body = h('div', {}, h('div', { class: 'calc', text: t('pay.due', { amt: fmt(balanceOf(db, cid)) }) }));
+  const body = h('div', {},
+    h('div', { class: 'calc', text: t('pay.due', { amt: fmt(balanceOf(db, cid)) }) }),
+    h('button', { type: 'button', class: 'btn-bill btn-blk', style: 'margin-bottom:10px', text: t('cu.billBtn'), onclick: () => shareHindiBillPng(cid) }));
   if (!list.length) body.append(h('div', { class: 'empty', text: t('hist.empty') }));
   list.forEach(x => body.append(h('div', { class: 'tx' + (x.status === 'reversed' ? ' rev' : ''), style: 'cursor:default' },
     h('div', { class: 'a' }, h('div', { class: 't1', text: x.type === 'payment' ? t('hist.pay') : '📒 ' + tname(x) }), h('div', { class: 't2', text: fmtDT(x.ts) + (x.status === 'reversed' ? ' · ' + t('hist.cancelled') : '') })),
@@ -1174,17 +1174,41 @@ function histSheet(cid) {
   sheet('📜 ' + c.name, body);
 }
 
-/* Hindi-only WhatsApp Udhaar reminder */
+/* Hindi-only WhatsApp Udhaar reminder + itemized bill text */
 function reminderTextHindi(name, bal) {
   const b = r2(bal).toLocaleString('en-IN', { maximumFractionDigits: 2 });
   return 'नमस्ते ' + name + ' जी, अन्ना किराना स्टोर पर आपका ₹' + b + ' उधार बाकी है। कृपया अपनी सुविधा अनुसार भुगतान करें। धन्यवाद! 🙏';
+}
+function billTextHindi(c, bal) {
+  const allCustTx = db.txns.filter(x => x.status === 'active' && x.customerId === c.id && (x.type === 'payment' || (x.type === 'sale' && x.method === 'credit'))).sort((a, b) => b.ts.localeCompare(a.ts));
+  let totalUdhaar = 0, totalPaid = 0;
+  allCustTx.forEach(x => { if (x.type === 'sale') totalUdhaar += x.total; else if (x.type === 'payment') totalPaid += x.total; });
+  const rows = allCustTx.slice(0, 8);
+  const f = n => r2(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  const lines = [
+    '*अन्ना किराना स्टोर — उधार बिल*',
+    'ग्राहक: ' + c.name,
+    'तारीख: ' + fmtD(today()),
+    '──────────────'
+  ];
+  rows.forEach(x => {
+    const desc = x.type === 'payment' ? 'भुगतान प्राप्त' : (x.nameEn || x.name || 'सामान') + (x.qty && x.qty !== 1 ? ' (' + x.qty + ')' : '');
+    lines.push(fmtD(x.d) + ' • ' + desc + ': ' + (x.type === 'payment' ? '-₹' : '₹') + f(x.total));
+  });
+  lines.push('──────────────');
+  lines.push('कुल उधार: ₹' + f(totalUdhaar));
+  if (totalPaid > 0) lines.push('प्राप्त भुगतान: ₹' + f(totalPaid));
+  lines.push('*वर्तमान बाकी राशि: ₹' + f(bal) + '*');
+  lines.push('');
+  lines.push('नमस्ते ' + c.name + ' जी, कृपया अपनी सुविधा अनुसार भुगतान करें। धन्यवाद! 🙏');
+  return lines.join('\n');
 }
 function sendHindiWhatsApp(cid) {
   const c = db.customers.find(x => x.id === cid); if (!c) return;
   const phone = cleanPhone(c.phone), bal = balanceOf(db, cid);
   if (!validPhone(phone)) { toast(t('rm.noPhone'), 'err'); return; }
   if (bal <= 0) { toast(t('rm.noDue'), 'ok'); return; }
-  window.open('https://wa.me/91' + phone + '?text=' + encodeURIComponent(reminderTextHindi(c.name, bal)), '_blank', 'noopener');
+  window.open('https://wa.me/91' + phone + '?text=' + encodeURIComponent(billTextHindi(c, bal)), '_blank', 'noopener');
 }
 
 /* Hindi-only Bill / Udhaar Statement PNG Generator */
